@@ -1,0 +1,12 @@
+[
+  { "id": "w-seed-1", "daysAgo": 1, "routine": "Upper Body Strength", "duration_min": 40, "est_calories_kcal": 300, "exercises": ["dumbbell-bench-press", "bent-over-row", "overhead-press", "push-up"] },
+  { "id": "w-seed-2", "daysAgo": 2, "routine": "Legs & Core", "duration_min": 50, "est_calories_kcal": 410, "exercises": ["barbell-back-squat", "romanian-deadlift", "plank"] },
+  { "id": "w-seed-3", "daysAgo": 4, "routine": "Cardio Intervals", "duration_min": 30, "est_calories_kcal": 320, "exercises": ["jump-rope"] },
+  { "id": "w-seed-4", "daysAgo": 5, "routine": "Upper Body Strength", "duration_min": 60, "est_calories_kcal": 430, "exercises": ["dumbbell-bench-press", "bent-over-row", "overhead-press", "push-up"] },
+  { "id": "w-seed-5", "daysAgo": 7, "routine": "Full Body Basics", "duration_min": 45, "est_calories_kcal": 360, "exercises": ["goblet-squat", "push-up", "lat-pulldown", "plank"] },
+  { "id": "w-seed-6", "daysAgo": 8, "routine": "Legs & Core", "duration_min": 50, "est_calories_kcal": 400, "exercises": ["barbell-back-squat", "romanian-deadlift", "plank"] },
+  { "id": "w-seed-7", "daysAgo": 10, "routine": "Upper Body Strength", "duration_min": 45, "est_calories_kcal": 340, "exercises": ["dumbbell-bench-press", "bent-over-row", "overhead-press", "push-up"] },
+  { "id": "w-seed-8", "daysAgo": 12, "routine": "Cardio Intervals", "duration_min": 30, "est_calories_kcal": 310, "exercises": ["jump-rope"] },
+  { "id": "w-seed-9", "daysAgo": 14, "routine": "Full Body Basics", "duration_min": 45, "est_calories_kcal": 350, "exercises": ["goblet-squat", "push-up", "lat-pulldown", "plank"] },
+  { "id": "w-seed-10", "daysAgo": 16, "routine": "Legs & Core", "duration_min": 55, "est_calories_kcal": 430, "exercises": ["barbell-back-squat", "romanian-deadlift", "plank"] }
+]

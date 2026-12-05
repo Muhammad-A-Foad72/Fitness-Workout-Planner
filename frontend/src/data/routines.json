@@ -1,0 +1,46 @@
+[
+  {
+    "id": "r-upper-body",
+    "name": "Upper Body Strength",
+    "description": "Push and pull day for chest, back and shoulders.",
+    "days": ["mon", "fri"],
+    "exercises": [
+      { "exerciseId": "dumbbell-bench-press", "sets": 4, "reps": 10, "rest": 90 },
+      { "exerciseId": "bent-over-row", "sets": 4, "reps": 10, "rest": 90 },
+      { "exerciseId": "overhead-press", "sets": 3, "reps": 8, "rest": 120 },
+      { "exerciseId": "push-up", "sets": 3, "reps": 12, "rest": 60 }
+    ]
+  },
+  {
+    "id": "r-legs-core",
+    "name": "Legs & Core",
+    "description": "Squat, hinge and brace.",
+    "days": ["wed"],
+    "exercises": [
+      { "exerciseId": "barbell-back-squat", "sets": 4, "reps": 8, "rest": 120 },
+      { "exerciseId": "romanian-deadlift", "sets": 3, "reps": 10, "rest": 90 },
+      { "exerciseId": "plank", "sets": 3, "reps": 30, "rest": 45 }
+    ]
+  },
+  {
+    "id": "r-cardio",
+    "name": "Cardio Intervals",
+    "description": "Short, hard rounds with quick rests.",
+    "days": ["tue"],
+    "exercises": [
+      { "exerciseId": "jump-rope", "sets": 5, "reps": 60, "rest": 30 }
+    ]
+  },
+  {
+    "id": "r-full-body",
+    "name": "Full Body Basics",
+    "description": "A gentle full body session for beginners.",
+    "days": ["sat"],
+    "exercises": [
+      { "exerciseId": "goblet-squat", "sets": 3, "reps": 10, "rest": 60 },
+      { "exerciseId": "push-up", "sets": 3, "reps": 10, "rest": 60 },
+      { "exerciseId": "lat-pulldown", "sets": 3, "reps": 10, "rest": 60 },
+      { "exerciseId": "plank", "sets": 3, "reps": 30, "rest": 45 }
+    ]
+  }
+]
