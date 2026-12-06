@@ -1,13 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RepWise</title>
-    <meta http-equiv="refresh" content="0; url=pages/index.html">
-    <link rel="canonical" href="pages/index.html">
-</head>
-<body>
-    <p>Redirecting to <a href="pages/index.html">RepWise</a>…</p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RepWise | Plan and track your workouts</title>
+    <meta name="description" content="Build workout routines, log every set, and track your fitness progress with RepWise." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kanit:ital,wght@1,600;1,700&display=swap" />
+    <script>
+      (function () {
+        try {
+          var t = JSON.parse(localStorage.getItem("repwise.theme"));
+          if (t === "light" || t === "dark") document.documentElement.classList.add(t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

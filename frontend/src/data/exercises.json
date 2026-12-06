@@ -1,0 +1,367 @@
+[
+  {
+    "id": "barbell-back-squat",
+    "name": "Barbell Back Squat",
+    "muscle": "Legs",
+    "equipment": "Barbell",
+    "difficulty": "intermediate",
+    "icon": "barbell",
+    "videoSeconds": 45,
+    "steps": [
+      "Set the bar in a rack at chest height and step under it so it rests on your upper back, not your neck.",
+      "Grip the bar just outside your shoulders, lift it off the rack and take two steps back.",
+      "Stand with feet about shoulder width apart, toes turned out a little, and brace your core.",
+      "Sit your hips back and down until your thighs are about parallel to the floor.",
+      "Drive through your whole foot to stand up, keeping your chest up."
+    ],
+    "safety": [
+      "Squat inside a rack with the safety bars set just below your lowest point.",
+      "Keep your knees in line with your toes.",
+      "Learn the movement with an empty bar before you add weight."
+    ],
+    "primaryMuscles": [
+      "Quadriceps",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Lower back"
+    ],
+    "typicalSets": "4 × 6 to 8",
+    "custom": false
+  },
+  {
+    "id": "bent-over-row",
+    "name": "Bent-Over Row",
+    "muscle": "Back",
+    "equipment": "Barbell",
+    "difficulty": "intermediate",
+    "icon": "barbell",
+    "videoSeconds": 45,
+    "steps": [
+      "Hold the bar with an overhand grip, hands slightly wider than your shoulders.",
+      "Hinge at your hips until your back is at about 45 degrees, knees slightly bent.",
+      "Let the bar hang under your shoulders with your arms straight and your back flat.",
+      "Pull the bar to your lower ribs, squeezing your shoulder blades together.",
+      "Lower it with control until your arms are straight again."
+    ],
+    "safety": [
+      "Keep your back flat, and end the set if it starts to round.",
+      "Do not jerk the weight up with your hips.",
+      "Start light, and stop if you feel sharp pain in your lower back."
+    ],
+    "primaryMuscles": [
+      "Lats",
+      "Upper back"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Rear shoulders"
+    ],
+    "typicalSets": "4 × 8 to 10",
+    "custom": false
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "muscle": "Legs",
+    "equipment": "Dumbbell",
+    "difficulty": "advanced",
+    "icon": "dumbbell",
+    "videoSeconds": 45,
+    "steps": [
+      "Stand about two steps in front of a bench with a dumbbell in each hand.",
+      "Reach one foot back and rest its top on the bench.",
+      "Lower your back knee toward the floor, keeping your chest up.",
+      "Go down until your front thigh is about parallel to the floor.",
+      "Push through your front foot to stand up, and switch legs after the set."
+    ],
+    "safety": [
+      "Keep your front knee in line with your toes.",
+      "Find your balance with no weight before you hold dumbbells.",
+      "Stop if you feel sharp pain in your knee."
+    ],
+    "primaryMuscles": [
+      "Quadriceps",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Core"
+    ],
+    "typicalSets": "3 × 8 to 10 each leg",
+    "custom": false
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "muscle": "Chest",
+    "equipment": "Dumbbell",
+    "difficulty": "beginner",
+    "icon": "dumbbell",
+    "videoSeconds": 45,
+    "steps": [
+      "Sit on a flat bench with a dumbbell on each thigh, then lie back and bring them to your chest.",
+      "Plant your feet on the floor and pull your shoulder blades back into the bench.",
+      "Press the dumbbells up until your arms are straight above your chest.",
+      "Lower them slowly to the sides of your chest, elbows at about 45 degrees from your body.",
+      "Press back up, breathing out as you push."
+    ],
+    "safety": [
+      "Keep your wrists straight and over your elbows.",
+      "Choose a weight you can control all the way down.",
+      "Bring the dumbbells back to your thighs before you sit up."
+    ],
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Front shoulders"
+    ],
+    "typicalSets": "4 × 8 to 10",
+    "custom": false
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet Squat",
+    "muscle": "Legs",
+    "equipment": "Kettlebell",
+    "difficulty": "beginner",
+    "icon": "kettlebell",
+    "videoSeconds": 45,
+    "steps": [
+      "Hold the kettlebell at chest height with both hands, elbows pointing down.",
+      "Stand with feet slightly wider than your hips, toes turned out a little.",
+      "Brace your core and sit your hips back and down, keeping your chest up.",
+      "Lower until your thighs are about parallel to the floor, or as low as is comfortable.",
+      "Push through your whole foot to stand up, breathing out as you rise."
+    ],
+    "safety": [
+      "Keep your knees in line with your toes.",
+      "Keep your heels on the floor the whole time.",
+      "Start light, and stop if you feel sharp pain in your knees or back."
+    ],
+    "primaryMuscles": [
+      "Quadriceps",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Core"
+    ],
+    "typicalSets": "3 × 10 to 12",
+    "custom": false
+  },
+  {
+    "id": "jump-rope",
+    "name": "Jump Rope",
+    "muscle": "Cardio",
+    "equipment": "Jump rope",
+    "difficulty": "beginner",
+    "icon": "jump-rope",
+    "videoSeconds": 45,
+    "steps": [
+      "Adjust the rope so the handles reach your armpits when you stand on its middle.",
+      "Hold the handles at hip height with your elbows close to your sides.",
+      "Turn the rope with your wrists, not your whole arms.",
+      "Jump just high enough for the rope to pass, landing softly on the balls of your feet.",
+      "Keep a steady rhythm and breathe evenly."
+    ],
+    "safety": [
+      "Jump on a flat surface with some give, such as wood or a gym mat.",
+      "Wear supportive shoes.",
+      "Start with short rounds to protect your calves and shins."
+    ],
+    "primaryMuscles": [
+      "Calves"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "typicalSets": "5 × 1 min",
+    "custom": false
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "muscle": "Back",
+    "equipment": "Cable machine",
+    "difficulty": "beginner",
+    "icon": "cable",
+    "videoSeconds": 45,
+    "steps": [
+      "Set the knee pad so your thighs are held in place, then sit facing the machine.",
+      "Hold the bar with a wide overhand grip, arms straight above you.",
+      "Lean back slightly and lift your chest.",
+      "Pull the bar down to your upper chest, driving your elbows down and back.",
+      "Let the bar rise slowly until your arms are straight again."
+    ],
+    "safety": [
+      "Pull the bar to the front, never behind your neck.",
+      "Do not swing your body to move the weight.",
+      "Control the bar on the way up."
+    ],
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Upper back"
+    ],
+    "typicalSets": "3 × 10 to 12",
+    "custom": false
+  },
+  {
+    "id": "overhead-press",
+    "name": "Overhead Press",
+    "muscle": "Shoulders",
+    "equipment": "Barbell",
+    "difficulty": "intermediate",
+    "icon": "barbell",
+    "videoSeconds": 45,
+    "steps": [
+      "Hold the bar at shoulder height with your hands just outside your shoulders.",
+      "Stand with feet hip width apart and squeeze your glutes and core.",
+      "Press the bar straight up, moving your head back slightly so the bar clears your chin.",
+      "Straighten your arms with the bar over the middle of your feet.",
+      "Lower it with control back to your shoulders."
+    ],
+    "safety": [
+      "Do not lean back to push the weight up.",
+      "Keep your wrists stacked over your elbows.",
+      "Start with an empty bar and add weight slowly."
+    ],
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Core"
+    ],
+    "typicalSets": "4 × 6 to 8",
+    "custom": false
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "muscle": "Core",
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "icon": "mat",
+    "videoSeconds": 45,
+    "steps": [
+      "Place your forearms on the floor with your elbows under your shoulders.",
+      "Step your feet back so your body makes a straight line from head to heels.",
+      "Brace your core and squeeze your glutes.",
+      "Breathe steadily and hold the position.",
+      "Lower your knees to the floor to rest when the time is up."
+    ],
+    "safety": [
+      "Do not let your hips sag or rise.",
+      "Look at the floor to keep your neck in line with your back.",
+      "Rest on your knees as soon as your form breaks."
+    ],
+    "primaryMuscles": [
+      "Core"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Glutes"
+    ],
+    "typicalSets": "3 × 30 to 45 s",
+    "custom": false
+  },
+  {
+    "id": "pull-up",
+    "name": "Pull-Up",
+    "muscle": "Back",
+    "equipment": "Pull-up bar",
+    "difficulty": "advanced",
+    "icon": "pullup-bar",
+    "videoSeconds": 45,
+    "steps": [
+      "Hang from the bar with an overhand grip, hands a little wider than your shoulders.",
+      "Pull your shoulder blades down and back before you move.",
+      "Pull yourself up until your chin is over the bar, leading with your chest.",
+      "Pause briefly at the top.",
+      "Lower yourself slowly until your arms are straight."
+    ],
+    "safety": [
+      "Do not swing or kick to get up.",
+      "Use a resistance band or the assisted machine until you can do 5 clean reps.",
+      "Stop if you feel pain in your elbows or shoulders."
+    ],
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Upper back"
+    ],
+    "typicalSets": "3 × 5 to 8",
+    "custom": false
+  },
+  {
+    "id": "push-up",
+    "name": "Push-Up",
+    "muscle": "Chest",
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "icon": "mat",
+    "videoSeconds": 45,
+    "steps": [
+      "Start in a high plank with your hands under your shoulders, a little wider than shoulder width.",
+      "Make a straight line from head to heels by squeezing your glutes and bracing your core.",
+      "Bend your elbows to lower your chest, keeping them at about 45 degrees from your body.",
+      "Stop when your chest is about a fist's height above the floor.",
+      "Press the floor away to straighten your arms, breathing out as you rise."
+    ],
+    "safety": [
+      "Keep your hips level, not sagging or raised.",
+      "Put your hands on a bench or a wall if full push-ups are too hard.",
+      "Stop if you feel pain in your wrists or shoulders."
+    ],
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "typicalSets": "3 × 8 to 15",
+    "custom": false
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "muscle": "Legs",
+    "equipment": "Barbell",
+    "difficulty": "intermediate",
+    "icon": "barbell",
+    "videoSeconds": 45,
+    "steps": [
+      "Stand tall holding the bar in front of your thighs, hands just outside your legs.",
+      "Unlock your knees slightly and keep them at that angle.",
+      "Push your hips back and slide the bar down your thighs, keeping your back flat.",
+      "Stop when you feel a strong stretch in your hamstrings, usually just below your knees.",
+      "Drive your hips forward to stand up, squeezing your glutes at the top."
+    ],
+    "safety": [
+      "Keep the bar close to your legs the whole time.",
+      "Keep your back flat, and do not round it to reach lower.",
+      "Start light, and stop if you feel sharp pain in your lower back."
+    ],
+    "primaryMuscles": [
+      "Hamstrings",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Lower back"
+    ],
+    "typicalSets": "3 × 8 to 10",
+    "custom": false
+  }
+]

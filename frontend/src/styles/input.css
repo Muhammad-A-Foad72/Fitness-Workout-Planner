@@ -1,8 +1,23 @@
 @import "tailwindcss" source(none);
-@config "../../../tailwind.config.js";
+@source "../../index.html";
+@source "../**/*.{js,jsx}";
+@plugin "../../plugins/repwise.js";
+
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:not(.light, .light *) {
+      @slot;
+    }
+  }
+  &:is(.dark, .dark *) {
+    @slot;
+  }
+}
 
 @theme {
   --color-*: initial;
+
+  --shadow-energy: 0 6px 18px -8px var(--color-energy);
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Kanit", ui-sans-serif, system-ui, sans-serif;

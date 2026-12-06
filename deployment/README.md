@@ -2,17 +2,17 @@
 
 Use a current Node.js LTS release with npm.
 
-From the repository root:
-
 ```sh
-npm ci
-npm run build
+cd frontend
+npm install
+npm run dev       # development server on http://localhost:3481
+npm run build     # production build into frontend/dist
+npm run preview   # serve the production build on port 3481
 ```
 
-During static HTML development, run `npm run dev` to rebuild CSS when source
-files change. This is a CSS watcher, not a web server; it allocates no local port.
-Open authored HTML files directly in a browser. No backend, environment secrets,
-database, or deployment infrastructure is needed for Phase 2.
+The app is a single-page application with client-side routing. If it is
+published, the host must serve `index.html` for every path so that routes such
+as `/exercises/plank` work on reload.
 
-Generated CSS is excluded from Git. Rebuild before previewing or publishing;
-include `frontend/assets/css/tailwind.css` in the published static files.
+No backend, environment secrets or database are needed for Phase 3. The build
+output (`frontend/dist`) is excluded from Git.
