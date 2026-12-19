@@ -1,23 +1,40 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Loading from "../components/Loading";
+import { requestExercises } from "../services/exercises";
 import { Link, useParams } from "react-router-dom";
 import AddToRoutineForm from "../components/AddToRoutineForm";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
 import Modal from "../components/Modal";
 import StickyBar from "../components/StickyBar";
-import useLocalStorage from "../hooks/useLocalStorage";
-import exercisesSeed from "../data/exercises.json";
-import routinesSeed from "../data/routines.json";
-import { EQUIPMENT_ICON, KEYS, capitalize } from "../utils";
+import { useLibrary } from "../context/Library";
+import { EQUIPMENT_ICON, capitalize } from "../utils";
 
 export default function ExerciseDetail() {
   const { id } = useParams();
-  const [exercises] = useLocalStorage(KEYS.exercises, exercisesSeed);
-  const [routines, setRoutines] = useLocalStorage(KEYS.routines, routinesSeed);
+  return <Detail key={id} id={id} />;
+}
+
+function Detail({ id }) {
+  const { exercises, routines, setRoutines } = useLibrary();
   const [modalOpen, setModalOpen] = useState(false);
   const [added, setAdded] = useState("");
 
-  const exercise = exercises.find((item) => item.id === id);
+  const [exercise, setExercise] = useState();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (failed) return;
+    let active = true;
+    requestExercises("GET", id).then(item => {
+      if (active) setExercise(item);
+    }).catch(() => {
+      if (active) setFailed(true);
+    });
+    return () => { active = false; };
+  }, [id, failed]);
+
+  if (failed) return <p role="alert">Could not load this exercise. <Button onClick={() => setFailed(false)}>Retry</Button></p>;
+  if (exercise === undefined) return <Loading />;
 
   if (!exercise) {
     return (

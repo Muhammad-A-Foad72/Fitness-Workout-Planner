@@ -5,9 +5,8 @@ import ExerciseForm from "../components/ExerciseForm";
 import FilterGroup from "../components/FilterGroup";
 import Icon from "../components/Icon";
 import Modal from "../components/Modal";
-import useLocalStorage from "../hooks/useLocalStorage";
-import exercisesSeed from "../data/exercises.json";
-import { DIFFICULTIES, EQUIPMENT, KEYS, MUSCLES, capitalize, slugify } from "../utils";
+import { useLibrary } from "../context/Library";
+import { DIFFICULTIES, EQUIPMENT, MUSCLES, capitalize, slugify } from "../utils";
 
 const DIFFICULTY_RANK = { beginner: 0, intermediate: 1, advanced: 2 };
 
@@ -24,7 +23,7 @@ const SORTS = {
 const toggle = (list, value) => (list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
 
 export default function Exercises() {
-  const [exercises, setExercises] = useLocalStorage(KEYS.exercises, exercisesSeed);
+  const { exercises, change, saving, routines } = useLibrary();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("name-asc");
   const [muscles, setMuscles] = useState([]);
@@ -58,36 +57,20 @@ export default function Exercises() {
       const base = slugify(values.name) || "exercise";
       let id = base;
       for (let n = 2; taken.has(id); n += 1) id = `${base}-${n}`;
-      setExercises((prev) => [
-        ...prev,
-        {
-          id,
-          ...values,
-          videoSeconds: 0,
-          steps: [],
-          safety: [],
-          primaryMuscles: [values.muscle],
-          secondaryMuscles: [],
-          typicalSets: "3 × 10",
-          custom: true,
-        },
-      ]);
+      change("POST", { id, ...values, steps: [], safety: [], primaryMuscles: [values.muscle],
+        secondaryMuscles: [], typicalSets: "3 x 10", custom: true });
     } else {
-      setExercises((prev) =>
-        prev.map((exercise) =>
-          exercise.id === formTarget.id
-            ? { ...exercise, ...values, primaryMuscles: exercise.custom ? [values.muscle] : exercise.primaryMuscles }
-            : exercise
-        )
-      );
+      change("PUT", { ...formTarget, ...values, primaryMuscles: values.muscle === formTarget.muscle ? formTarget.primaryMuscles : [values.muscle] });
     }
     setFormTarget(null);
   }
 
   function confirmDelete() {
-    setExercises((prev) => prev.filter((exercise) => exercise.id !== deleteTarget.id));
+    change("DELETE", deleteTarget);
     setDeleteTarget(null);
   }
+
+  const inUse = routines.some(r => r.exercises.some(item => item.exerciseId === deleteTarget?.id));
 
   return (
     <>
@@ -98,7 +81,7 @@ export default function Exercises() {
             {exercises.length} exercises with steps, target muscles and safety tips.
           </p>
         </div>
-        <Button icon="plus" onClick={() => setFormTarget("new")}>Add exercise</Button>
+        <Button icon="plus" disabled={saving} onClick={() => setFormTarget("new")}>Add exercise</Button>
       </div>
 
       <div role="search" className="flex flex-col gap-4 md:flex-row md:items-end">
@@ -185,11 +168,11 @@ export default function Exercises() {
 
       <Modal open={deleteTarget !== null} onClose={() => setDeleteTarget(null)} title="Delete this exercise?">
         <p className="mt-2 text-ink-muted">
-          {deleteTarget?.name} will be removed from the library. This cannot be undone.
+          {inUse ? "This exercise is in a saved routine. Remove the routine first." : `${deleteTarget?.name} will be removed from the library. This cannot be undone.`}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={() => setDeleteTarget(null)} data-autofocus>Keep it</Button>
-          <Button variant="danger" icon="trash" onClick={confirmDelete}>Delete</Button>
+          <Button variant="danger" icon="trash" disabled={saving || inUse} onClick={confirmDelete}>Delete</Button>
         </div>
       </Modal>
     </>

@@ -1,4 +1,4 @@
-import workoutsSeed from "./data/workouts.json";
+import workoutsSeed from "../../backend/data/workouts.json";
 
 export const KEYS = {
   theme: "repwise.theme",

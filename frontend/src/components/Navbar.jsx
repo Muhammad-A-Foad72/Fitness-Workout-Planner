@@ -5,7 +5,7 @@ import Icon from "./Icon";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
-import { getDemoSession } from "../demoSession";
+import { useApp } from "../context/AppContext";
 
 const anchors = [
   { href: "#features", label: "Features" },
@@ -15,7 +15,7 @@ const anchors = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-  const loggedIn = getDemoSession()?.loggedIn;
+  const loggedIn = useApp().session?.loggedIn;
   const accountLinks = loggedIn ? (
     <Button to="/dashboard">Dashboard</Button>
   ) : (

@@ -7,8 +7,7 @@ import LogWorkoutForm from "../components/LogWorkoutForm";
 import Modal from "../components/Modal";
 import StatCard from "../components/StatCard";
 import useLocalStorage from "../hooks/useLocalStorage";
-import exercisesSeed from "../data/exercises.json";
-import routinesSeed from "../data/routines.json";
+import { useLibrary } from "../context/Library";
 import { muscleShares, nextRoutine, routineMinutes, streakDays, weeklyMinutes } from "../stats";
 import { DEFAULT_PROFILE, KEYS, downloadFile, parseDateKey, seedWorkouts } from "../utils";
 
@@ -24,8 +23,7 @@ function toCsv(rows) {
 
 export default function Dashboard() {
   const [workouts, setWorkouts] = useLocalStorage(KEYS.workouts, seedWorkouts);
-  const [exercises] = useLocalStorage(KEYS.exercises, exercisesSeed);
-  const [routines] = useLocalStorage(KEYS.routines, routinesSeed);
+  const { exercises, routines, notify } = useLibrary();
   const [profile] = useLocalStorage(KEYS.profile, DEFAULT_PROFILE);
   const [logOpen, setLogOpen] = useState(false);
 
@@ -46,6 +44,7 @@ export default function Dashboard() {
   function saveWorkout(workout) {
     setWorkouts((previous) => [...previous, workout]);
     setLogOpen(false);
+    notify("Workout logged");
   }
 
   return (
@@ -197,7 +196,7 @@ export default function Dashboard() {
               variant="secondary"
               icon="download"
               disabled={workouts.length === 0}
-              onClick={() => downloadFile("recent-workouts.csv", toCsv(recent), "text/csv")}
+              onClick={() => downloadFile("workouts.csv", toCsv(workouts), "text/csv")}
             >
               Export CSV
             </Button>
@@ -205,7 +204,7 @@ export default function Dashboard() {
               variant="secondary"
               icon="download"
               disabled={workouts.length === 0}
-              onClick={() => downloadFile("recent-workouts.json", JSON.stringify(recent, null, 2), "application/json")}
+              onClick={() => downloadFile("workouts.json", JSON.stringify(workouts, null, 2), "application/json")}
             >
               Export JSON
             </Button>

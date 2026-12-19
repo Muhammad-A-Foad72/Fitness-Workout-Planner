@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthShell from "../components/AuthShell";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
 import InputField from "../components/InputField";
 import Modal from "../components/Modal";
-import { getDemoSession, saveDemoSession } from "../demoSession";
+import { useApp } from "../context/AppContext";
 import { isEmail } from "../utils";
 
 function validate({ email, password }) {
@@ -43,8 +43,9 @@ const preview = (
 
 export default function Login() {
   const navigate = useNavigate();
+  const { session, login } = useApp();
+  const location = useLocation();
   const [values, setValues] = useState(() => {
-    const session = getDemoSession();
     return { email: session?.remember ? session.email : "", password: "", remember: Boolean(session?.remember) };
   });
   const [errors, setErrors] = useState({});
@@ -64,8 +65,8 @@ export default function Login() {
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    saveDemoSession(values.email.trim(), values.remember);
-    navigate("/dashboard");
+    login(values.email.trim(), values.remember);
+    navigate(location.state?.from || "/dashboard", { replace: true });
   }
 
   function handleReset(event) {
@@ -92,6 +93,7 @@ export default function Login() {
       preview={preview}
     >
       <h1 className="page-title mb-3">Welcome back</h1>
+      <p className="mb-3 text-sm text-ink-muted">Local demo: use nour.adel@example.com and RepWise1. Use sample data only.</p>
       <p className="mb-8 text-ink-muted">Log in to continue your fitness journey.</p>
       {resetSent && (
         <p className="mb-6 flex items-start gap-2 font-medium text-success" role="status">

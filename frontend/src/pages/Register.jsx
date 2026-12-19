@@ -4,7 +4,7 @@ import AuthShell from "../components/AuthShell";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
 import InputField from "../components/InputField";
-import { saveDemoSession } from "../demoSession";
+import { useApp } from "../context/AppContext";
 import useLocalStorage from "../hooks/useLocalStorage";
 import { DEFAULT_PROFILE, KEYS, isEmail } from "../utils";
 
@@ -44,6 +44,7 @@ const preview = (
 
 export default function Register() {
   const navigate = useNavigate();
+  const { login } = useApp();
   const [, setProfile] = useLocalStorage(KEYS.profile, DEFAULT_PROFILE);
   const [values, setValues] = useState({ fullname: "", email: "", password: "", confirm: "", terms: false });
   const [errors, setErrors] = useState({});
@@ -60,7 +61,7 @@ export default function Register() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     setProfile((prev) => ({ ...prev, name: values.fullname.trim(), email: values.email.trim() }));
-    saveDemoSession(values.email.trim(), true);
+    login(values.email.trim(), true);
     navigate("/dashboard");
   }
 
@@ -126,8 +127,7 @@ export default function Register() {
               aria-describedby={errors.terms ? "terms-error" : undefined}
             />
             <span>
-              I agree to the <a href="#" className="link">Terms of Service</a> and{" "}
-              <a href="#" className="link">Privacy Policy</a>
+              I understand this demo uses one local profile on this device. Use sample data only.
             </span>
           </label>
           {errors.terms && (

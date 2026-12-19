@@ -1,9 +1,8 @@
-import { useEffect } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import PublicLayout from "./layouts/PublicLayout";
-import useLocalStorage from "./hooks/useLocalStorage";
-import { KEYS } from "./utils";
+import { useApp } from "./context/AppContext";
+import LibraryProvider from "./context/Library";
 import Dashboard from "./pages/Dashboard";
 import ExerciseDetail from "./pages/ExerciseDetail";
 import Exercises from "./pages/Exercises";
@@ -15,15 +14,14 @@ import Register from "./pages/Register";
 import RoutineBuilder from "./pages/RoutineBuilder";
 import Workout from "./pages/Workout";
 
+export function PrivatePages() {
+  const { session } = useApp();
+  const location = useLocation();
+  if (!session?.loggedIn) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+  return <LibraryProvider><AppLayout /></LibraryProvider>;
+}
+
 export default function App() {
-  const [theme] = useLocalStorage(KEYS.theme, "system");
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove("light", "dark");
-    if (theme === "light" || theme === "dark") root.classList.add(theme);
-  }, [theme]);
-
   return (
     <Routes>
       <Route element={<PublicLayout />}>
@@ -31,7 +29,7 @@ export default function App() {
       </Route>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route element={<AppLayout />}>
+      <Route element={<PrivatePages />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/exercises" element={<Exercises />} />
         <Route path="/exercises/:id" element={<ExerciseDetail />} />

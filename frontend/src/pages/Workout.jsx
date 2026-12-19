@@ -5,8 +5,7 @@ import ExerciseProgressList from "../components/ExerciseProgressList";
 import Icon from "../components/Icon";
 import StickyBar from "../components/StickyBar";
 import useLocalStorage from "../hooks/useLocalStorage";
-import exercisesSeed from "../data/exercises.json";
-import routinesSeed from "../data/routines.json";
+import { useLibrary } from "../context/Library";
 import { EQUIPMENT_ICON, KEYS, dateKey, formatClock, seedWorkouts } from "../utils";
 
 const CALORIES_PER_MINUTE = 8;
@@ -24,6 +23,7 @@ function buildItems(routine, byId) {
 }
 
 function Session({ routine, byId }) {
+  const { notify } = useLibrary();
   const navigate = useNavigate();
   const [, setWorkouts] = useLocalStorage(KEYS.workouts, seedWorkouts);
   const [items, setItems] = useState(() => buildItems(routine, byId));
@@ -71,6 +71,7 @@ function Session({ routine, byId }) {
   }
 
   function finish() {
+    if (!doneSets) return notify("Complete at least one set first.", true);
     const minutes = Math.max(1, Math.round(elapsed / 60));
     setWorkouts((prev) => [
       ...prev,
@@ -80,9 +81,10 @@ function Session({ routine, byId }) {
         routine: routine.name,
         duration_min: minutes,
         est_calories_kcal: minutes * CALORIES_PER_MINUTE,
-        exercises: items.map((row) => row.exerciseId),
+        exercises: items.filter(row => row.sets.some(Boolean)).map((row) => row.exerciseId),
       },
     ]);
+    notify("Workout completed");
     navigate("/dashboard");
   }
 
@@ -207,8 +209,7 @@ function Session({ routine, byId }) {
 }
 
 export default function Workout() {
-  const [exercises] = useLocalStorage(KEYS.exercises, exercisesSeed);
-  const [routines] = useLocalStorage(KEYS.routines, routinesSeed);
+  const { exercises, routines } = useLibrary();
   const [params, setParams] = useSearchParams();
 
   const usable = routines.filter((routine) => routine.exercises.length > 0);

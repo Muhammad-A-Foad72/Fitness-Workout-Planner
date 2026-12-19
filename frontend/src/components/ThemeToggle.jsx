@@ -1,9 +1,8 @@
-import useLocalStorage from "../hooks/useLocalStorage";
-import { KEYS } from "../utils";
+import { useApp } from "../context/AppContext";
 import Icon from "./Icon";
 
 export default function ThemeToggle({ className = "" }) {
-  const [theme, setTheme] = useLocalStorage(KEYS.theme, "system");
+  const { theme, setTheme } = useApp();
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const isDark = theme === "dark" || (theme === "system" && systemDark);
 

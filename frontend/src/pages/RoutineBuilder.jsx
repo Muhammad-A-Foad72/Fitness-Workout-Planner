@@ -5,10 +5,8 @@ import Icon from "../components/Icon";
 import InputField from "../components/InputField";
 import RoutineExerciseRow from "../components/RoutineExerciseRow";
 import StickyBar from "../components/StickyBar";
-import useLocalStorage from "../hooks/useLocalStorage";
-import exercisesSeed from "../data/exercises.json";
-import routinesSeed from "../data/routines.json";
-import { DAYS, KEYS } from "../utils";
+import { useLibrary } from "../context/Library";
+import { DAYS } from "../utils";
 
 const EMPTY_FORM = { name: "", description: "", days: [] };
 
@@ -43,8 +41,7 @@ function validate(form, items) {
 }
 
 export default function RoutineBuilder() {
-  const [exercises] = useLocalStorage(KEYS.exercises, exercisesSeed);
-  const [routines, setRoutines] = useLocalStorage(KEYS.routines, routinesSeed);
+  const { exercises, routines, setRoutines, notify } = useLibrary();
   const [form, setForm] = useState(EMPTY_FORM);
   const [items, setItems] = useState([]);
   const [pick, setPick] = useState("");
@@ -124,6 +121,7 @@ export default function RoutineBuilder() {
         })),
       },
     ]);
+    notify("Routine saved");
     setSaved(form.name.trim());
     setForm(EMPTY_FORM);
     setItems([]);
@@ -131,6 +129,8 @@ export default function RoutineBuilder() {
   }
 
   function deleteRoutine(id) {
+    if (!window.confirm("Delete this routine?")) return;
+    notify("Routine deleted");
     setRoutines((prev) => prev.filter((routine) => routine.id !== id));
   }
 
