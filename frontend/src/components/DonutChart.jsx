@@ -4,6 +4,8 @@ const COLORS = [
   { swatch: "bg-chart-back", token: "var(--color-chart-back)" },
   { swatch: "bg-chart-cardio", token: "var(--color-chart-cardio)" },
   { swatch: "bg-chart-core", token: "var(--color-chart-core)" },
+  { swatch: "bg-chart-shoulders", token: "var(--color-chart-shoulders)" },
+  { swatch: "bg-chart-arms", token: "var(--color-chart-arms)" },
 ];
 
 export default function DonutChart({ slices }) {

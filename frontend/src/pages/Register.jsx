@@ -4,6 +4,7 @@ import AuthShell from "../components/AuthShell";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
 import InputField from "../components/InputField";
+import { saveDemoSession } from "../demoSession";
 import useLocalStorage from "../hooks/useLocalStorage";
 import { DEFAULT_PROFILE, KEYS, isEmail } from "../utils";
 
@@ -43,7 +44,6 @@ const preview = (
 
 export default function Register() {
   const navigate = useNavigate();
-  const [, setAuth] = useLocalStorage(KEYS.auth, null);
   const [, setProfile] = useLocalStorage(KEYS.profile, DEFAULT_PROFILE);
   const [values, setValues] = useState({ fullname: "", email: "", password: "", confirm: "", terms: false });
   const [errors, setErrors] = useState({});
@@ -60,7 +60,7 @@ export default function Register() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     setProfile((prev) => ({ ...prev, name: values.fullname.trim(), email: values.email.trim() }));
-    setAuth({ loggedIn: true, email: values.email.trim() });
+    saveDemoSession(values.email.trim(), true);
     navigate("/dashboard");
   }
 

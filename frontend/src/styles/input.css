@@ -59,6 +59,8 @@
   --color-chart-back: #7c3aed;
   --color-chart-cardio: #0d9488;
   --color-chart-core: #86198f;
+  --color-chart-shoulders: #1d4ed8;
+  --color-chart-arms: #b45309;
   --color-scrim: #0b0c0a;
 
   --container-page: 84rem;
@@ -102,6 +104,8 @@
       --color-chart-back: #8b5cf6;
       --color-chart-cardio: #14b8a6;
       --color-chart-core: #f0abfc;
+      --color-chart-shoulders: #60a5fa;
+      --color-chart-arms: #fbbf24;
       --color-scrim: #000000;
       --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4BCAA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }

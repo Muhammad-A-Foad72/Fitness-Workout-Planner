@@ -5,6 +5,7 @@ import Icon from "./Icon";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
+import { getDemoSession } from "../demoSession";
 
 const anchors = [
   { href: "#features", label: "Features" },
@@ -14,6 +15,15 @@ const anchors = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const loggedIn = getDemoSession()?.loggedIn;
+  const accountLinks = loggedIn ? (
+    <Button to="/dashboard">Dashboard</Button>
+  ) : (
+    <>
+      <Button to="/login" variant="secondary">Log in</Button>
+      <Button to="/register">Get started</Button>
+    </>
+  );
 
   return (
     <header className="border-b border-line bg-surface">
@@ -37,10 +47,7 @@ export default function Navbar() {
         </nav>
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
-          <Button to="/login" variant="secondary">
-            Log in
-          </Button>
-          <Button to="/register">Get started</Button>
+          {accountLinks}
         </div>
         <button type="button" className="icon-btn md:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
           <Icon name="menu" />
@@ -65,10 +72,7 @@ export default function Navbar() {
         </nav>
         <div className="mt-auto flex flex-col gap-3">
           <ThemeToggle className="self-start" />
-          <Button to="/login" variant="secondary">
-            Log in
-          </Button>
-          <Button to="/register">Get started</Button>
+          {accountLinks}
         </div>
       </MobileMenu>
     </header>

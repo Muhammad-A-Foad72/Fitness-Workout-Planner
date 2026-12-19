@@ -33,16 +33,16 @@ export function muscleShares(workouts, exercises) {
   const counts = {};
   let total = 0;
   for (const workout of workouts) {
-    for (const id of workout.exercises) {
-      const muscle = muscleById[id];
-      if (!muscle) continue;
+    const muscles = workout.muscleGroup
+      ? [workout.muscleGroup]
+      : workout.exercises.map((id) => muscleById[id]).filter(Boolean);
+    for (const muscle of muscles) {
       counts[muscle] = (counts[muscle] ?? 0) + 1;
       total += 1;
     }
   }
   return Object.entries(counts)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
     .map(([label, count]) => ({ label, percent: Math.round((count / total) * 100) }));
 }
 

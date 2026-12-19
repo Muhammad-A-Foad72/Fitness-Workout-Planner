@@ -10,10 +10,18 @@ comes from local mock JSON and is saved in the browser with `localStorage`.
 
 ## Team
 
-| Member | Role |
-| ------ | ---- |
-| _To be completed_ | Representative |
-| _To be completed_ | |
+| Member | Pages to present | What to show the TA |
+| ------ | ---------------- | ------------------- |
+| Mohamed | Landing (`/`), Login (`/login`), Register (`/register`), Dashboard (`/dashboard`) | Walk through registration and sign-in, explain “Remember me,” then log a workout and show how it changes the dashboard. |
+| Muhammad Foad | Profile & Settings (`/profile`), Not Found (`*`) | Save a profile change, switch themes, and refresh. Open an unknown URL and explain how the router handles it. |
+| Ahmed Mohdaly | Exercise Library (`/exercises`), Exercise Detail (`/exercises/:id`) | Search, filter, sort, and edit an exercise. Open its detail page and show how the URL identifies the exercise and how to add it to a routine. |
+| Omar Amgad | Routine Builder (`/routines/new`), Active Workout (`/workout`) | Build and save a routine, start it, check off sets, show the rest timer, and finish the workout. |
+
+Each page has one TA presenter. Mohamed keeps the four pages from his original
+branch (merge `3fd291d`); the other six routes are split two per person. For a
+continuous demo, Mohamed opens with landing and sign-in, Ahmed shows the exercise
+library, Omar builds and finishes a routine, Mohamed shows the dashboard result,
+and Muhammad closes with profile settings and the 404 page.
 
 ## Setup and running
 
@@ -64,11 +72,13 @@ The port (3481) is fixed in `frontend/vite.config.js`.
   the profile form are controlled inputs with validation and error messages.
 - **Exercise library:** live search, filters by muscle group, equipment and
   difficulty, sorting, and add, edit and delete.
-- **Dashboard:** counters and charts are calculated from the saved workouts, so
-  they change when you finish a workout. The charts are plain HTML/CSS
+- **Dashboard:** a timed session and a manual log update the same history,
+  counters, and charts. The charts are plain HTML/CSS
   (bars with inline heights, a `conic-gradient` doughnut); no chart library.
-- **Fake authentication:** the forms are validated, then a flag is saved in
-  `localStorage`. There are no protected routes.
+- **Demo sign-in:** the forms validate input without storing passwords. On login,
+  “Remember me” stores the demo session in `localStorage`; otherwise it stays in
+  `sessionStorage` for the tab. Registration starts a remembered demo session.
+  There are no protected routes or password reset emails.
 - **Dark mode:** the theme toggle and the profile page add a `dark` class to
   `<html>` and save the choice. "Match my device" follows the system setting.
 - **Modal:** the popover dialogs from Phase 2 are now a React `Modal` component
@@ -84,9 +94,9 @@ app reads and writes `localStorage`.
 | --- | ----- |
 | `repwise.exercises` | Exercise library, including exercises you add |
 | `repwise.routines` | Saved routines |
-| `repwise.workouts` | Finished workouts shown on the dashboard |
+| `repwise.workouts` | Finished and manually logged workouts shown on the dashboard |
 | `repwise.profile` | Profile and settings |
-| `repwise.auth` | Fake login flag |
+| `repwise.auth` | Demo session, in `localStorage` or `sessionStorage` |
 | `repwise.theme` | `system`, `light` or `dark` |
 
 To start again from the seed data, clear the site data for `localhost:3481` in
@@ -103,19 +113,20 @@ frontend/
   src/
     main.jsx                Mounts the app inside BrowserRouter
     App.jsx                 Route table and theme class on <html>
+    demoSession.js          Demo sign-in storage and logout
     utils.js, stats.js      Constants, validation helpers, dashboard calculations
     styles/input.css        Tailwind entry: theme tokens, dark mode, component classes
     data/                   Mock JSON: exercises, routines, workouts
     hooks/useLocalStorage.js
     layouts/
       PublicLayout.jsx      Navbar + page + Footer (landing)
-      AppLayout.jsx         Sidebar, mobile header and menu (signed-in pages)
+      AppLayout.jsx         Sidebar, mobile header and menu (workout pages)
     components/
-      Navbar, Sidebar, Footer, MobileMenu, Logo, AuthShell
+      Navbar, Sidebar, Footer, MobileMenu, Logo, AuthShell, FeatureCard
       Button, InputField, Switch, Modal, ThemeToggle, Icon, StickyBar
       ExerciseCard, ExerciseForm, FilterGroup, AddToRoutineForm
       RoutineExerciseRow, ExerciseProgressList
-      StatCard, BarChart, DonutChart, DataTable
+      StatCard, BarChart, DonutChart, DataTable, LogWorkoutForm
     pages/
       Landing, Login, Register, Dashboard, Exercises, ExerciseDetail,
       RoutineBuilder, Workout, Profile, NotFound

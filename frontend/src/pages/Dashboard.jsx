@@ -1,7 +1,10 @@
+import { useState } from "react";
 import Button from "../components/Button";
 import BarChart from "../components/BarChart";
 import DataTable from "../components/DataTable";
 import DonutChart from "../components/DonutChart";
+import LogWorkoutForm from "../components/LogWorkoutForm";
+import Modal from "../components/Modal";
 import StatCard from "../components/StatCard";
 import useLocalStorage from "../hooks/useLocalStorage";
 import exercisesSeed from "../data/exercises.json";
@@ -20,10 +23,11 @@ function toCsv(rows) {
 }
 
 export default function Dashboard() {
-  const [workouts] = useLocalStorage(KEYS.workouts, seedWorkouts);
+  const [workouts, setWorkouts] = useLocalStorage(KEYS.workouts, seedWorkouts);
   const [exercises] = useLocalStorage(KEYS.exercises, exercisesSeed);
   const [routines] = useLocalStorage(KEYS.routines, routinesSeed);
   const [profile] = useLocalStorage(KEYS.profile, DEFAULT_PROFILE);
+  const [logOpen, setLogOpen] = useState(false);
 
   const today = new Date();
   const week = weeklyMinutes(workouts);
@@ -32,12 +36,17 @@ export default function Dashboard() {
   const calories = workouts.reduce((sum, w) => sum + w.est_calories_kcal, 0);
   const streak = streakDays(workouts);
   const shares = muscleShares(workouts, exercises);
-  const recent = [...workouts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  const recent = [...workouts].reverse().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   const next = nextRoutine(routines);
   const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
   const firstName = profile.name.split(/\s+/)[0];
 
   const nextSets = next ? next.routine.exercises.reduce((sum, item) => sum + item.sets, 0) : 0;
+
+  function saveWorkout(workout) {
+    setWorkouts((previous) => [...previous, workout]);
+    setLogOpen(false);
+  }
 
   return (
     <>
@@ -48,7 +57,10 @@ export default function Dashboard() {
             <time dateTime={today.toISOString().slice(0, 10)}>{fullDate.format(today)}</time>
           </p>
         </div>
-        <Button to="/workout" icon="play">Start workout</Button>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="secondary" icon="plus" onClick={() => setLogOpen(true)}>Log workout</Button>
+          <Button to="/workout" icon="play">Start workout</Button>
+        </div>
       </div>
 
       <section aria-labelledby="summary-title">
@@ -88,11 +100,11 @@ export default function Dashboard() {
         <figure className="card flex flex-col gap-5 xl:w-105 xl:shrink-0">
           <figcaption>
             <h2 className="section-title">Muscle groups</h2>
-            <p className="mt-1 text-sm text-ink-muted">Share of exercises logged</p>
+            <p className="mt-1 text-sm text-ink-muted">Counts each exercise and the primary group of each manual log.</p>
           </figcaption>
           <DonutChart slices={shares} />
           <DataTable
-            caption="Share of exercises by muscle group"
+            caption="Share of logged activity by muscle group"
             headings={["Muscle group", "Share"]}
             rows={shares.map((slice) => [slice.label, `${slice.percent}%`])}
           />
@@ -138,7 +150,7 @@ export default function Dashboard() {
         <section className="card grid min-w-0 flex-1 gap-4 md:grid-cols-[1fr_auto] md:items-center md:gap-5" aria-labelledby="recent-title">
           <h2 id="recent-title" className="section-title">Recent workouts</h2>
           {recent.length === 0 ? (
-            <p className="text-ink-muted md:col-span-2">No workouts logged yet. Finish a workout and it will appear here.</p>
+            <p className="text-ink-muted md:col-span-2">Log or finish a workout and it will appear here.</p>
           ) : (
             <>
               <div className="hidden overflow-x-auto rounded-xl border border-line md:col-span-2 md:block">
@@ -200,6 +212,9 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
+      <Modal open={logOpen} onClose={() => setLogOpen(false)} title="Log a workout">
+        <LogWorkoutForm onSave={saveWorkout} onCancel={() => setLogOpen(false)} />
+      </Modal>
     </>
   );
 }

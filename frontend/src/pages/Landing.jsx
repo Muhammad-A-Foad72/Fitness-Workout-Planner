@@ -1,9 +1,10 @@
 import Button from "../components/Button";
+import FeatureCard from "../components/FeatureCard";
 
 const features = [
-  { title: "Plan Routines", text: "Create workout routines and organize your weekly training schedule." },
-  { title: "Log Every Set", text: "Record exercises, sets, reps, and weights after every workout." },
-  { title: "See Progress", text: "Follow your workout history and see your improvements over time." },
+  { number: "01", title: "Plan Routines", description: "Create workout routines and organize your weekly training schedule." },
+  { number: "02", title: "Log Every Set", description: "Check off completed sets and time your rest between them." },
+  { number: "03", title: "See Progress", description: "Follow your workout history and see your improvements over time." },
 ];
 
 const steps = [
@@ -83,17 +84,8 @@ export default function Landing() {
             <p className="text-ink-muted">Simple tools to make your fitness journey easier.</p>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {features.map((feature, index) => (
-              <article key={feature.title} className="rounded-xl border border-line bg-canvas p-7">
-                <div
-                  className="mb-5 flex size-12 items-center justify-center rounded-lg bg-primary font-display text-xl font-bold text-on-primary"
-                  aria-hidden="true"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-                <h3 className="mb-3 font-display text-xl font-bold">{feature.title}</h3>
-                <p className="text-ink-muted">{feature.text}</p>
-              </article>
+            {features.map((feature) => (
+              <FeatureCard key={feature.number} {...feature} />
             ))}
           </div>
         </div>

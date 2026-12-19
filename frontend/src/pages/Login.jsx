@@ -5,14 +5,15 @@ import Button from "../components/Button";
 import Icon from "../components/Icon";
 import InputField from "../components/InputField";
 import Modal from "../components/Modal";
-import useLocalStorage from "../hooks/useLocalStorage";
-import { KEYS, isEmail } from "../utils";
+import { getDemoSession, saveDemoSession } from "../demoSession";
+import { isEmail } from "../utils";
 
 function validate({ email, password }) {
   const errors = {};
   if (!email.trim()) errors.email = "Enter your email address.";
   else if (!isEmail(email.trim())) errors.email = "Enter a valid email address, like name@example.com.";
   if (!password) errors.password = "Enter your password.";
+  else if (password.length < 8) errors.password = "Password must be at least 8 characters.";
   return errors;
 }
 
@@ -42,8 +43,10 @@ const preview = (
 
 export default function Login() {
   const navigate = useNavigate();
-  const [, setAuth] = useLocalStorage(KEYS.auth, null);
-  const [values, setValues] = useState({ email: "", password: "", remember: false });
+  const [values, setValues] = useState(() => {
+    const session = getDemoSession();
+    return { email: session?.remember ? session.email : "", password: "", remember: Boolean(session?.remember) };
+  });
   const [errors, setErrors] = useState({});
   const [resetOpen, setResetOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
@@ -61,7 +64,7 @@ export default function Login() {
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    setAuth({ loggedIn: true, email: values.email.trim(), remember: values.remember });
+    saveDemoSession(values.email.trim(), values.remember);
     navigate("/dashboard");
   }
 
@@ -93,7 +96,7 @@ export default function Login() {
       {resetSent && (
         <p className="mb-6 flex items-start gap-2 font-medium text-success" role="status">
           <Icon name="check" className="size-5" />
-          Check your email for a link to reset your password.
+          Password reset requested. This demo does not send email.
         </p>
       )}
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
@@ -138,7 +141,7 @@ export default function Login() {
       </p>
 
       <Modal open={resetOpen} onClose={() => setResetOpen(false)} title="Reset your password">
-        <p className="mt-2 text-ink-muted">Enter your email and we will send you a link to choose a new password.</p>
+        <p className="mt-2 text-ink-muted">Enter your email to try the password reset flow.</p>
         <form className="mt-5 flex flex-col gap-5" onSubmit={handleReset} noValidate>
           <InputField
             id="reset-email"
@@ -153,7 +156,7 @@ export default function Login() {
             <Button variant="secondary" onClick={() => setResetOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit">Send reset link</Button>
+            <Button type="submit">Request reset</Button>
           </div>
         </form>
       </Modal>

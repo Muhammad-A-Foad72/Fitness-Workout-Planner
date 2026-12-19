@@ -6,6 +6,7 @@ import InputField from "../components/InputField";
 import Modal from "../components/Modal";
 import Switch from "../components/Switch";
 import useLocalStorage from "../hooks/useLocalStorage";
+import { clearDemoSession } from "../demoSession";
 import { DEFAULT_PROFILE, KEYS, initials, isEmail } from "../utils";
 
 const GOALS = ["Build strength", "Lose weight", "Improve endurance", "Stay active"];
@@ -38,7 +39,6 @@ export default function Profile() {
   const navigate = useNavigate();
   const [profile, setProfile] = useLocalStorage(KEYS.profile, DEFAULT_PROFILE);
   const [theme, setTheme] = useLocalStorage(KEYS.theme, "system");
-  const [, setAuth] = useLocalStorage(KEYS.auth, null);
   const [draft, setDraft] = useState({
     name: profile.name,
     email: profile.email,
@@ -74,12 +74,13 @@ export default function Profile() {
   }
 
   function logOut() {
-    setAuth(null);
+    clearDemoSession();
     navigate("/");
   }
 
   function deleteAccount() {
-    [KEYS.auth, KEYS.profile, KEYS.exercises, KEYS.routines, KEYS.workouts].forEach((key) => window.localStorage.removeItem(key));
+    clearDemoSession();
+    [KEYS.profile, KEYS.exercises, KEYS.routines, KEYS.workouts].forEach((key) => window.localStorage.removeItem(key));
     navigate("/");
   }
 
