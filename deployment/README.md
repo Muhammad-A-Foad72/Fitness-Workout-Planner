@@ -1,18 +1,9 @@
-# Environment setup
+# GitHub Pages
 
-Use a current Node.js LTS release with npm.
+Live: https://muhammad-a-foad72.github.io/Fitness-Workout-Planner/
 
-```sh
-cd frontend
-npm install
-npm run dev       # development server on http://localhost:3481
-npm run build     # production build into frontend/dist
-npm run preview   # serve the production build on port 3481
-```
+In Settings → Pages select GitHub Actions. `.github/workflows/check.yml` runs `npm ci`, the production build and `npm test` from `frontend/` using Node 24 on pushes and pull requests. Successful pushes to `main` publish `frontend/dist` to Pages.
 
-The app is a single-page application with client-side routing. If it is
-published, the host must serve `index.html` for every path so that routes such
-as `/exercises/plank` work on reload.
+The build uses `--base /Fitness-Workout-Planner/`. Vite's `BASE_URL` also scopes React Router, preview images and the mock worker. Pages serves `404.html` (a copy of `index.html`) on direct nested URLs. The initial HTTP status there is 404; React renders the requested page. Normal in-app links use client-side routing.
 
-No backend, environment secrets or database are needed for Phase 3. The build
-output (`frontend/dist`) is excluded from Git.
+To reproduce a root-hosted build locally, use `npm run build` then `npm run preview` in `frontend/`. Open http://localhost:3481. Do not open the HTML as a file.

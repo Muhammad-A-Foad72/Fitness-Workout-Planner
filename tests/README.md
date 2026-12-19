@@ -1,5 +1,11 @@
 # RepWise — Tests & Verification
 
+## Phase 4
+
+In `frontend/`, run `npm ci` and `npm test` with Node 24. Vitest discovers the four test files in this folder. They cover validation and review, private routing, debounced input, load retry and optimistic rollback. See [the recorded test output](../docs/bonus_testing.pdf).
+
+Chrome walkthrough: register, edit profile, log out, return through a protected link, filter and refresh, add a movement to a routine, exercise CRUD with an offline delete, reorder a new routine, complete sets, log a manual workout and inspect the JSON download. Switch theme, refresh, open the mobile drawer and visit an unknown URL. See [the demo](../docs/RepWise-demo.mp4).
+
 This directory records responsive and accessibility verification evidence.
 
 ## Phase 2 (static HTML + Tailwind prototype)

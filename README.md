@@ -1,164 +1,61 @@
-# RepWise - Fitness & Workout Planner
+# RepWise — Fitness & Workout Planner
 
-SW 302 - User Interface Development, Fall 2026.
+SW 302 · Fall 2026 · Phase 4 and final delivery
 
-RepWise is a frontend web application for planning workout routines, logging
-completed exercises, and tracking physical activity over time. This repository
-holds the **Phase 3 React app**: a single-page application built with Vite,
-React, React Router and a local Tailwind CSS v4 build. There is no backend; data
-comes from local mock JSON and is saved in the browser with `localStorage`.
+**[Open the live app](https://muhammad-a-foad72.github.io/Fitness-Workout-Planner/)** · Demo: `nour.adel@example.com` / `RepWise1`
 
-## Team
+## Bonus Features Implemented
 
-| Member | Pages to present | What to show the TA |
-| ------ | ---------------- | ------------------- |
-| Mohamed | Landing (`/`), Login (`/login`), Register (`/register`), Dashboard (`/dashboard`) | Walk through registration and sign-in, explain “Remember me,” then log a workout and show how it changes the dashboard. |
-| Muhammad Foad | Profile & Settings (`/profile`), Not Found (`*`) | Save a profile change, switch themes, and refresh. Open an unknown URL and explain how the router handles it. |
-| Ahmed Mohdaly | Exercise Library (`/exercises`), Exercise Detail (`/exercises/:id`) | Search, filter, sort, and edit an exercise. Open its detail page and show how the URL identifies the exercise and how to add it to a routine. |
-| Omar Amgad | Routine Builder (`/routines/new`), Active Workout (`/workout`) | Build and save a routine, start it, check off sets, show the rest timer, and finish the workout. |
+| Track | Files | How to verify |
+| --- | --- | --- |
+| 1. Performance | `frontend/src/App.jsx`, `frontend/src/pages/Exercises.jsx`, `frontend/src/components/ExerciseCard.jsx`, `frontend/src/pages/Dashboard.jsx` | 1. Open Network → JS with caching disabled. 2. Reload Home, then log in and open Exercises. Watch the page bundles load separately. 3. In React Profiler open and cancel Edit; unchanged cards are memoized. [Lighthouse comparison](docs/bonus_performance.pdf) |
+| 2. Hooks and URL state | `frontend/src/hooks/useDebounce.js`, `frontend/src/hooks/useLocalStorage.js`, `frontend/src/pages/Exercises.jsx` | 1. Type `squat`, select Legs, sort by difficulty. 2. Reload or copy the link. 3. Clear all, click Next, reload and verify page 2. |
+| 3. Interactive UX | `frontend/src/components/ExerciseForm.jsx`, `frontend/src/context/Library.jsx`, `frontend/src/context/AppContext.jsx`, `frontend/src/components/ThemeToggle.jsx`, `frontend/src/components/Modal.jsx`, `frontend/src/pages/Exercises.jsx` | 1. Add exercise → Review a blank name, then enter Side Plank → Review → Add exercise. 2. Edit it, review and save. 3. With the library still open switch DevTools Network to Offline, confirm Delete and watch the card return with an error. Reconnect and delete. 4. Press Ctrl/Cmd+K to search, Esc to dismiss a dialog. Change theme and reload. |
+| 4. Testing and deployment | `tests/form.test.jsx`, `tests/access.test.jsx`, `tests/library.test.jsx`, `tests/debounce.test.js`, `.github/workflows/check.yml`, `deployment/README.md` | 1. Run the setup below, then `npm test`. 2. Compare the [test log](docs/bonus_testing.pdf) and [Actions](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/actions). 3. Open the live app above. |
 
-Each page has one TA presenter. Mohamed keeps the four pages from his original
-branch (merge `3fd291d`); the other six routes are split two per person. For a
-continuous demo, Mohamed opens with landing and sign-in, Ahmed shows the exercise
-library, Omar builds and finishes a routine, Mohamed shows the dashboard result,
-and Muhammad closes with profile settings and the 404 page.
+## Run locally
 
-## Setup and running
-
-Prerequisite: a current Node.js LTS release with npm.
+Install Node.js 24 and npm. From the repository root:
 
 ```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open <http://localhost:3481>. Other scripts:
+Visit http://localhost:3481 in a current browser. The [mock API](backend/README.md) starts automatically on first use of a private route. No additional process, environment variables or database are needed. To check a production build, stop the dev server and run:
 
 ```sh
-npm run build     # production build into frontend/dist
-npm run preview   # serve the production build on port 3481
+npm test
+npm run build
+npm run preview
 ```
 
-The port (3481) is fixed in `frontend/vite.config.js`.
+## Using RepWise
 
-## Routes
+- Start at `/`, register at `/register` or use `/login`. This is a **single-profile simulation**: valid email format and an eight-character minimum password, no password storage or email delivery. Use sample data. Remember me persists login across browser restarts; otherwise it lasts for the tab.
+- `/exercises` supports name search, muscle, difficulty and equipment filters, pagination, sorting and confirmed CRUD. `/exercises/:id` loads the selected record. Seed exercises have technique photos, instructions and safety tips. Custom entries use equipment icons. Exercises referenced by saved routines cannot be deleted.
+- `/routines/new`: choose a day, add and order exercises, set targets and save. `/workout`: select a plan, check sets, adjust rest and finish. Only completed movements enter history. The active timer is page-local.
+- `/dashboard`: log a workout manually, check seven-day minutes and muscle distribution, or export the whole history as CSV or JSON. Timed workouts estimate eight kcal per minute. `/profile` edits settings, switches themes, logs out or clears local data. Unknown paths show a recovery page.
 
-| Route | Page | Course requirement |
-| ----- | ---- | ------------------ |
-| `/` | Landing | Landing / Home |
-| `/login` | Log in | Authentication |
-| `/register` | Register | Authentication |
-| `/dashboard` | Dashboard | Dashboard with charts |
-| `/exercises` | Exercise library | List / Overview |
-| `/exercises/:id` | Exercise details | Detail (dynamic route) |
-| `/routines/new` | Routine builder | Form |
-| `/workout` | Active workout | Extra page |
-| `/profile` | Profile & settings | Extra page |
-| `*` | Not found (404) | - |
+## How it fits together
 
-## React features used
+`frontend/src/main.jsx` mounts the router. `App.jsx` lazy-loads pages inside the layouts. `context/AppContext.jsx` shares the session and theme. `context/Library.jsx` shares exercises, routines, saving state and notifications. It keeps a snapshot for rollback. `services/exercises.js` calls the REST handlers in `services/mockApi.js`. `stats.js` derives chart data. Reusable controls and charts live in `components/`; Tailwind is installed locally and configured in `styles/input.css`.
 
-- **Components and props:** shared pieces such as `Button`, `InputField`,
-  `ExerciseCard`, `StatCard` and `Modal` receive their data and callbacks as
-  props.
-- **Lists:** every list is rendered with `.map()` and a unique `key`.
-- **Routing:** React Router with `NavLink` for navigation, a dynamic route
-  `/exercises/:id` read with `useParams`, and a `*` route for the 404 page.
-- **Hooks:** `useState`, `useEffect`, `useMemo`, `useRef`, plus a custom
-  `useLocalStorage` hook.
-- **Events:** `onClick`, `onChange` and `onSubmit` handlers throughout.
-- **Controlled forms:** Login, Register, the routine form, the exercise form and
-  the profile form are controlled inputs with validation and error messages.
-- **Exercise library:** live search, filters by muscle group, equipment and
-  difficulty, sorting, and add, edit and delete.
-- **Dashboard:** a timed session and a manual log update the same history,
-  counters, and charts. The charts are plain HTML/CSS
-  (bars with inline heights, a `conic-gradient` doughnut); no chart library.
-- **Demo sign-in:** the forms validate input without storing passwords. On login,
-  “Remember me” stores the demo session in `localStorage`; otherwise it stays in
-  `sessionStorage` for the tab. Registration starts a remembered demo session.
-  There are no protected routes or password reset emails.
-- **Dark mode:** the theme toggle and the profile page add a `dark` class to
-  `<html>` and save the choice. "Match my device" follows the system setting.
-- **Modal:** the popover dialogs from Phase 2 are now a React `Modal` component
-  (Escape closes it, focus is trapped while open).
+The mock and hooks use `repwise.*` keys in browser storage. Clear site data to restore the seed library and example history. Data is specific to the browser and origin. [Deployment instructions](deployment/README.md) · [Test notes](tests/README.md)
 
-## Data and storage
+## Team and demonstration roles
 
-Seed data lives in `frontend/src/data/` (`exercises.json`, `routines.json`,
-`workouts.json`). On first use it is copied into `localStorage`; after that the
-app reads and writes `localStorage`.
+| Team member | Walkthrough |
+| --- | --- |
+| Mohamed | Landing, registration, login and dashboard |
+| Muhammad Foad | Profile, theme and not-found flow |
+| Ahmed Mohdaly | Library, exercise detail and CRUD |
+| Omar Amgad | Routine builder, workout and timer |
 
-| Key | Holds |
-| --- | ----- |
-| `repwise.exercises` | Exercise library, including exercises you add |
-| `repwise.routines` | Saved routines |
-| `repwise.workouts` | Finished and manually logged workouts shown on the dashboard |
-| `repwise.profile` | Profile and settings |
-| `repwise.auth` | Demo session, in `localStorage` or `sessionStorage` |
-| `repwise.theme` | `system`, `light` or `dark` |
+## Submission
 
-To start again from the seed data, clear the site data for `localhost:3481` in
-your browser (or delete your account from the profile page).
-
-## Component structure
-
-```text
-frontend/
-  index.html                Vite entry (fonts, favicon, early theme script)
-  vite.config.js            React + Tailwind plugins, dev port 3481
-  plugins/repwise.js        Tailwind plugin: glow-* utilities, `current` variant
-  public/                   Static files (favicon, sample workout exports)
-  src/
-    main.jsx                Mounts the app inside BrowserRouter
-    App.jsx                 Route table and theme class on <html>
-    demoSession.js          Demo sign-in storage and logout
-    utils.js, stats.js      Constants, validation helpers, dashboard calculations
-    styles/input.css        Tailwind entry: theme tokens, dark mode, component classes
-    data/                   Mock JSON: exercises, routines, workouts
-    hooks/useLocalStorage.js
-    layouts/
-      PublicLayout.jsx      Navbar + page + Footer (landing)
-      AppLayout.jsx         Sidebar, mobile header and menu (workout pages)
-    components/
-      Navbar, Sidebar, Footer, MobileMenu, Logo, AuthShell, FeatureCard
-      Button, InputField, Switch, Modal, ThemeToggle, Icon, StickyBar
-      ExerciseCard, ExerciseForm, FilterGroup, AddToRoutineForm
-      RoutineExerciseRow, ExerciseProgressList
-      StatCard, BarChart, DonutChart, DataTable, LogWorkoutForm
-    pages/
-      Landing, Login, Register, Dashboard, Exercises, ExerciseDetail,
-      RoutineBuilder, Workout, Profile, NotFound
-```
-
-## Theme
-
-The **Volt Rush** look: near-black and volt green, Kanit italic headings, Inter
-body text. Colours, radii and fonts are defined once as design tokens in
-`frontend/src/styles/input.css` and used through Tailwind utilities
-(`bg-primary`, `text-ink-muted`, ...) and shared component classes
-(`btn`, `card`, `field`, `badge`, ...). Tailwind is installed locally through
-`@tailwindcss/vite`; there is no CDN.
-
-## Other folders
-
-```text
-docs/         Course brief, phase plans, wireframes and mockups
-backend/      Reserved for the Phase 4 mock API
-tests/        Test cases and manual test evidence
-deployment/   Environment and deployment instructions
-```
-
-## Accessibility checklist
-
-Before submitting, check each page with Lighthouse, the axe DevTools extension,
-and a keyboard-only walk-through, at both mobile and desktop widths.
-
-## Documents
-
-- [Phase 3 plan](docs/phase3-plan.md)
-- [Course project brief](docs/SW302_Course%20ProjectFall2026.docx.pdf)
-- [Environment setup](deployment/README.md)
-- [Backend scope](backend/README.md)
-- [Testing scope](tests/README.md)
+- [Six-page project report](docs/RepWise-report.pdf)
+- [Recorded walkthrough with synthetic narration](docs/RepWise-demo.mp4) · [Captions](docs/RepWise-demo.srt)
+- [Phase 3 plan](docs/phase3-plan.md) · [Earlier usability checks](tests/phase-2-testing.md)
+- Exercise photos: [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), [Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE), resized to WebP.
