@@ -23,7 +23,11 @@ const SORTS = {
   muscle: { label: "Muscle group", compare: (a, b) => a.muscle.localeCompare(b.muscle) || a.name.localeCompare(b.name) },
 };
 
-const toggle = (list, value) => (list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
+function toggle(filter, value) {
+  const list = filter ? filter.split(",") : [];
+  if (list.includes(value)) return list.filter(item => item !== value).join(",");
+  return [...list, value].join(",");
+}
 
 export default function Exercises() {
   const { exercises, change, saving, routines, addToRoutine } = useLibrary();
@@ -143,13 +147,13 @@ export default function Exercises() {
               Clear all
             </button>
           </div>
-          <FilterGroup title="Muscle group" options={MUSCLES} selected={muscles.split(",")} onToggle={(v) => update("muscle", toggle(muscles.split(",").filter(Boolean), v).join(","))} defaultOpen />
-          <FilterGroup title="Equipment" options={EQUIPMENT} selected={equipment.split(",")} onToggle={(v) => update("equipment", toggle(equipment.split(",").filter(Boolean), v).join(","))} />
+          <FilterGroup title="Muscle group" options={MUSCLES} selected={muscles.split(",")} onToggle={(v) => update("muscle", toggle(muscles, v))} defaultOpen />
+          <FilterGroup title="Equipment" options={EQUIPMENT} selected={equipment.split(",")} onToggle={(v) => update("equipment", toggle(equipment, v))} />
           <FilterGroup
             title="Difficulty"
             options={DIFFICULTIES.map(capitalize)}
             selected={difficulties.split(",").map(capitalize)}
-            onToggle={(v) => update("difficulty", toggle(difficulties.split(",").filter(Boolean), v.toLowerCase()).join(","))}
+            onToggle={(v) => update("difficulty", toggle(difficulties, v.toLowerCase()))}
           />
         </aside>
 

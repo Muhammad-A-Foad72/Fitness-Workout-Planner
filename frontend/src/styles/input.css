@@ -3,6 +3,10 @@
 @source "../**/*.{js,jsx}";
 @plugin "../../plugins/repwise.js";
 
+@layer base {
+  h1, h2, h3, p, td { overflow-wrap: anywhere; }
+}
+
 @custom-variant dark {
   @media (prefers-color-scheme: dark) {
     &:not(.light, .light *) {

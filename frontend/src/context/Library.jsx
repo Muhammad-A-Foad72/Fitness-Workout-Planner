@@ -67,7 +67,7 @@ export default function LibraryProvider({ children }) {
   if (!exercises) return <Loading />;
   return <Library.Provider value={{ exercises, change, saving, routines, setRoutines, addToRoutine, notify }}>
     {children}
-    {(saving || toast) && <div className="card fixed top-4 right-4 z-50 max-w-xs shadow-xl" role={toast?.error ? "alert" : "status"}>
+    {(saving || toast) && <div className="card pointer-events-none fixed right-4 bottom-24 z-50 max-w-xs shadow-xl" role={toast?.error ? "alert" : "status"}>
       {saving ? "Saving…" : toast.message}
     </div>}
   </Library.Provider>;

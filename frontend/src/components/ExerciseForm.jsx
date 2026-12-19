@@ -25,6 +25,7 @@ export default function ExerciseForm({ initial, existingNames, onSubmit, onCance
     const found = {};
     if (!name) found.name = "Enter an exercise name.";
     else if (name.length < 3) found.name = "The name must be at least 3 characters.";
+    else if (name.length > 60) found.name = "Use at most 60 characters.";
     else if (existingNames.some((other) => other.toLowerCase() === name.toLowerCase())) {
       found.name = "An exercise with this name already exists.";
     }
