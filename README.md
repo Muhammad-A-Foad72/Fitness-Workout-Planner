@@ -15,6 +15,8 @@ SW 302 · Fall 2026 · Phase 4 and final delivery
 
 ## Run locally
 
+For Docker and VPS hosting, see [Deploy with Dokploy](deployment/README.md#dokploy-on-a-vps). The image listens on port `8080` and exposes `/healthz`.
+
 Install Node.js 24 and npm. From the repository root:
 
 ```sh

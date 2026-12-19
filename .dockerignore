@@ -1,0 +1,13 @@
+**
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/plugins/**
+!frontend/public/**
+!frontend/src/**
+!backend/data/**
+!deployment/nginx.conf
+**/.env*
+**/node_modules
