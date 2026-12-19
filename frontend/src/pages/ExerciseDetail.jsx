@@ -16,7 +16,7 @@ export default function ExerciseDetail() {
 }
 
 function Detail({ id }) {
-  const { exercises, routines, setRoutines } = useLibrary();
+  const { exercises, routines, addToRoutine } = useLibrary();
   const [modalOpen, setModalOpen] = useState(false);
   const [added, setAdded] = useState("");
 
@@ -50,15 +50,9 @@ function Detail({ id }) {
     .filter((item) => item.id !== exercise.id && (item.muscle === exercise.muscle || item.equipment === exercise.equipment))
     .slice(0, 3);
 
-  function addToRoutine({ routineId, sets, reps, rest }) {
-    setRoutines((prev) =>
-      prev.map((routine) =>
-        routine.id === routineId
-          ? { ...routine, exercises: [...routine.exercises, { exerciseId: exercise.id, sets, reps, rest }] }
-          : routine
-      )
-    );
-    setAdded(routines.find((routine) => routine.id === routineId)?.name ?? "your routine");
+  function save(values) {
+    addToRoutine(id, values);
+    setAdded(routines.find(r => r.id === values.routineId).name);
     setModalOpen(false);
   }
 
@@ -93,13 +87,14 @@ function Detail({ id }) {
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-4 xl:gap-6">
           <figure className="card p-3 pb-4">
-            <div className="grid h-50 place-items-center rounded-xl bg-surface-muted md:h-90">
+            {exercise.custom ? <div className="grid h-50 place-items-center rounded-xl bg-surface-muted">
               <Icon name={EQUIPMENT_ICON[exercise.equipment] ?? "mat"} className="size-16 text-ink-muted" />
-            </div>
+            </div> : <div className="grid grid-cols-2 overflow-hidden rounded-xl bg-white">
+              {[0, 1].map(frame => <img key={frame} src={`${import.meta.env.BASE_URL}exercises/${id}${frame}.webp`}
+                className="h-full w-full object-contain" alt={`${exercise.name}, position ${frame + 1}`} />)}
+            </div>}
             <figcaption className="mt-3 px-1 text-sm text-ink-muted">
-              {exercise.videoSeconds
-                ? `Instruction video, 0:${String(exercise.videoSeconds).padStart(2, "0")} · captions included`
-                : "No instruction video for this exercise yet."}
+              {exercise.custom ? exercise.equipment : "Movement preview ? Free Exercise DB"}
             </figcaption>
           </figure>
 
@@ -197,7 +192,7 @@ function Detail({ id }) {
       </StickyBar>
 
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={`Add ${exercise.name} to a routine`}>
-        <AddToRoutineForm routines={routines} onSubmit={addToRoutine} onCancel={() => setModalOpen(false)} />
+        <AddToRoutineForm routines={routines} onSubmit={save} onCancel={() => setModalOpen(false)} />
       </Modal>
     </>
   );

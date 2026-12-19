@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Button from "../components/Button";
 import BarChart from "../components/BarChart";
 import DataTable from "../components/DataTable";
@@ -28,12 +28,12 @@ export default function Dashboard() {
   const [logOpen, setLogOpen] = useState(false);
 
   const today = new Date();
-  const week = weeklyMinutes(workouts);
+  const week = useMemo(() => weeklyMinutes(workouts), [workouts]);
   const weekTotal = week.reduce((sum, day) => sum + day.value, 0);
   const weekCount = workouts.filter((w) => week.some((day) => day.key === w.date)).length;
   const calories = workouts.reduce((sum, w) => sum + w.est_calories_kcal, 0);
   const streak = streakDays(workouts);
-  const shares = muscleShares(workouts, exercises);
+  const shares = useMemo(() => muscleShares(workouts, exercises), [workouts, exercises]);
   const recent = [...workouts].reverse().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   const next = nextRoutine(routines);
   const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));

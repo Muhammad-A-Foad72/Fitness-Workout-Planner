@@ -1,4 +1,7 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import useDebounce from "../hooks/useDebounce";
+import AddToRoutineForm from "../components/AddToRoutineForm";
 import Button from "../components/Button";
 import ExerciseCard from "../components/ExerciseCard";
 import ExerciseForm from "../components/ExerciseForm";
@@ -23,32 +26,54 @@ const SORTS = {
 const toggle = (list, value) => (list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
 
 export default function Exercises() {
-  const { exercises, change, saving, routines } = useLibrary();
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState("name-asc");
-  const [muscles, setMuscles] = useState([]);
-  const [equipment, setEquipment] = useState([]);
-  const [difficulties, setDifficulties] = useState([]);
+  const { exercises, change, saving, routines, addToRoutine } = useLibrary();
+  const [params, setParams] = useSearchParams();
+  const query = params.get("q") || "";
+  const search = useDebounce(query);
+  const sort = Object.hasOwn(SORTS, params.get("sort")) ? params.get("sort") : "name-asc";
+  const muscles = params.get("muscle") || "";
+  const equipment = params.get("equipment") || "";
+  const difficulties = params.get("difficulty") || "";
+  const [quick, setQuick] = useState(null);
+  const openQuick = useCallback(exercise => setQuick(exercise), []);
   const [formTarget, setFormTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
+  useEffect(() => {
+    function focusSearch(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !document.querySelector('[role="dialog"]')) {
+        event.preventDefault();
+        document.getElementById("search").select();
+      }
+    }
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
+
+  function update(key, value) {
+    const next = new URLSearchParams(params);
+    if (key !== "page") next.delete("page");
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: key === "q" });
+  }
+
   const visible = useMemo(() => {
-    const text = query.trim().toLowerCase();
+    const text = search.trim().toLowerCase();
     return exercises
       .filter((exercise) => !text || exercise.name.toLowerCase().includes(text))
-      .filter((exercise) => muscles.length === 0 || muscles.includes(exercise.muscle))
-      .filter((exercise) => equipment.length === 0 || equipment.includes(exercise.equipment))
-      .filter((exercise) => difficulties.length === 0 || difficulties.includes(exercise.difficulty))
+      .filter((exercise) => !muscles || muscles.split(",").includes(exercise.muscle))
+      .filter((exercise) => !equipment || equipment.split(",").includes(exercise.equipment))
+      .filter((exercise) => !difficulties || difficulties.split(",").includes(exercise.difficulty))
       .sort(SORTS[sort].compare);
-  }, [exercises, query, sort, muscles, equipment, difficulties]);
+  }, [exercises, search, sort, muscles, equipment, difficulties]);
+  const pages = Math.ceil(visible.length / 6);
+  const page = Math.max(1, Math.min(pages, parseInt(params.get("page"), 10) || 1));
 
   const filtersActive = muscles.length + equipment.length + difficulties.length > 0 || query !== "";
 
   function clearFilters() {
-    setQuery("");
-    setMuscles([]);
-    setEquipment([]);
-    setDifficulties([]);
+    setParams({});
   }
 
   function saveExercise(values) {
@@ -59,6 +84,7 @@ export default function Exercises() {
       for (let n = 2; taken.has(id); n += 1) id = `${base}-${n}`;
       change("POST", { id, ...values, steps: [], safety: [], primaryMuscles: [values.muscle],
         secondaryMuscles: [], typicalSets: "3 x 10", custom: true });
+      setParams({ q: values.name });
     } else {
       change("PUT", { ...formTarget, ...values, primaryMuscles: values.muscle === formTarget.muscle ? formTarget.primaryMuscles : [values.muscle] });
     }
@@ -86,7 +112,7 @@ export default function Exercises() {
 
       <div role="search" className="flex flex-col gap-4 md:flex-row md:items-end">
         <div className="flex-1">
-          <label htmlFor="search" className="field-label">Search exercises</label>
+          <label htmlFor="search" className="field-label">Search exercises <span className="text-ink-muted">(Ctrl/⌘ K)</span></label>
           <div className="relative mt-2">
             <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-ink-muted" />
             <input
@@ -95,13 +121,13 @@ export default function Exercises() {
               className="field mt-0 pl-10"
               placeholder="Search by name, for example squat"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => update("q", event.target.value)}
             />
           </div>
         </div>
         <div className="md:w-60">
           <label htmlFor="sort" className="field-label">Sort by</label>
-          <select id="sort" className="field" value={sort} onChange={(event) => setSort(event.target.value)}>
+          <select id="sort" className="field" value={sort} onChange={(event) => update("sort", event.target.value)}>
             {Object.entries(SORTS).map(([value, { label }]) => (
               <option key={value} value={value}>{label}</option>
             ))}
@@ -117,20 +143,20 @@ export default function Exercises() {
               Clear all
             </button>
           </div>
-          <FilterGroup title="Muscle group" options={MUSCLES} selected={muscles} onToggle={(v) => setMuscles((p) => toggle(p, v))} defaultOpen />
-          <FilterGroup title="Equipment" options={EQUIPMENT} selected={equipment} onToggle={(v) => setEquipment((p) => toggle(p, v))} />
+          <FilterGroup title="Muscle group" options={MUSCLES} selected={muscles.split(",")} onToggle={(v) => update("muscle", toggle(muscles.split(",").filter(Boolean), v).join(","))} defaultOpen />
+          <FilterGroup title="Equipment" options={EQUIPMENT} selected={equipment.split(",")} onToggle={(v) => update("equipment", toggle(equipment.split(",").filter(Boolean), v).join(","))} />
           <FilterGroup
             title="Difficulty"
             options={DIFFICULTIES.map(capitalize)}
-            selected={difficulties.map(capitalize)}
-            onToggle={(v) => setDifficulties((p) => toggle(p, v.toLowerCase()))}
+            selected={difficulties.split(",").map(capitalize)}
+            onToggle={(v) => update("difficulty", toggle(difficulties.split(",").filter(Boolean), v.toLowerCase()).join(","))}
           />
         </aside>
 
         <section className="min-w-0 flex-1" aria-labelledby="results-title">
           <h2 id="results-title" className="sr-only">Results</h2>
           <p className="text-sm text-ink-muted" role="status">
-            Showing {visible.length} of {exercises.length} exercises
+            {visible.length} matching exercises · Page {page} of {pages || 1}
           </p>
           {visible.length === 0 ? (
             <div className="card mt-4 flex flex-col items-start gap-3">
@@ -140,13 +166,17 @@ export default function Exercises() {
             </div>
           ) : (
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
-              {visible.map((exercise) => (
+              {visible.slice((page - 1) * 6, page * 6).map((exercise) => (
                 <li key={exercise.id}>
-                  <ExerciseCard exercise={exercise} onEdit={setFormTarget} onDelete={setDeleteTarget} />
+                  <ExerciseCard exercise={exercise} onEdit={setFormTarget} onDelete={setDeleteTarget} onQuick={openQuick} saving={saving} />
                 </li>
               ))}
             </ul>
           )}
+          {pages > 1 && <nav aria-label="Exercise pages" className="mt-4 flex justify-between">
+            <Button variant="secondary" disabled={page === 1} onClick={() => update("page", page - 1)}>Previous</Button>
+            <Button variant="secondary" disabled={page === pages} onClick={() => update("page", page + 1)}>Next</Button>
+          </nav>}
         </section>
       </div>
 
@@ -166,6 +196,9 @@ export default function Exercises() {
         )}
       </Modal>
 
+      <Modal open={!!quick} onClose={() => setQuick(null)} title={`Add ${quick?.name} to a routine`}>
+        <AddToRoutineForm routines={routines} onSubmit={values => { addToRoutine(quick.id, values); setQuick(null); }} onCancel={() => setQuick(null)} />
+      </Modal>
       <Modal open={deleteTarget !== null} onClose={() => setDeleteTarget(null)} title="Delete this exercise?">
         <p className="mt-2 text-ink-muted">
           {inUse ? "This exercise is in a saved routine. Remove the routine first." : `${deleteTarget?.name} will be removed from the library. This cannot be undone.`}

@@ -290,7 +290,7 @@ export default function RoutineBuilder() {
                       {DAYS.filter((d) => routine.days.includes(d.id)).map((d) => d.label).join(", ")}
                     </p>
                   )}
-                  <Link to="/workout" className="link mt-2 inline-block text-sm">Start this workout</Link>
+                  <Link to={`/workout?routine=${routine.id}`} className="link mt-2 inline-block text-sm">Start this workout</Link>
                 </div>
                 <button type="button" className="icon-btn text-danger" aria-label={`Delete routine ${routine.name}`} onClick={() => deleteRoutine(routine.id)}>
                   <Icon name="trash" className="size-5" />

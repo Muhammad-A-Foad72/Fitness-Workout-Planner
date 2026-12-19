@@ -11,6 +11,7 @@ export default function ExerciseForm({ initial, existingNames, onSubmit, onCance
     difficulty: initial?.difficulty ?? DIFFICULTIES[0],
   });
   const [errors, setErrors] = useState({});
+  const [step, setStep] = useState(1);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -29,11 +30,18 @@ export default function ExerciseForm({ initial, existingNames, onSubmit, onCance
     }
     setErrors(found);
     if (Object.keys(found).length > 0) return;
+    if (step === 1) {
+      setStep(2);
+      return;
+    }
     onSubmit({ ...values, name });
   }
 
   return (
     <form className="mt-5 flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
+      <p role="status">Step {step} of 2 · {step === 1 ? "Exercise details" : "Review"}</p>
+      <progress className="progress" value={step} max="2" aria-label="Exercise form progress" />
+      {step === 1 ? <>
       <InputField
         id="exercise-name"
         name="name"
@@ -59,9 +67,14 @@ export default function ExerciseForm({ initial, existingNames, onSubmit, onCance
           <option key={level} value={level}>{capitalize(level)}</option>
         ))}
       </InputField>
+      </> : <div className="rounded-xl bg-surface-muted p-4">
+        <h3 className="font-semibold">{values.name}</h3>
+        <p>{values.muscle} · {values.equipment} · {capitalize(values.difficulty)}</p>
+      </div>}
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
-        <Button variant="secondary" onClick={onCancel}>Cancel</Button>
-        <Button type="submit">{initial ? "Save changes" : "Add exercise"}</Button>
+        {step === 1 ? <Button variant="secondary" onClick={onCancel}>Cancel</Button> :
+          <Button variant="secondary" onClick={() => setStep(1)}>Back</Button>}
+        <Button type="submit">{step === 1 ? "Review" : initial ? "Save changes" : "Add exercise"}</Button>
       </div>
     </form>
   );

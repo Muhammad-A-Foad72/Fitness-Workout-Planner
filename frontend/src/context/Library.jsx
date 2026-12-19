@@ -37,6 +37,13 @@ export default function LibraryProvider({ children }) {
     setToast({ message, error });
   }
 
+  function addToRoutine(exerciseId, { routineId, sets, reps, rest }) {
+    setRoutines(routines.map(routine => routine.id === routineId
+      ? { ...routine, exercises: [...routine.exercises, { exerciseId, sets, reps, rest }] }
+      : routine));
+    notify("Added to routine");
+  }
+
   async function change(method, item) {
     if (saving) return;
     setSaving(true);
@@ -58,7 +65,7 @@ export default function LibraryProvider({ children }) {
 
   if (failed) return <div className="card m-6" role="alert">Could not load exercises. <Button onClick={() => setFailed(false)}>Retry</Button></div>;
   if (!exercises) return <Loading />;
-  return <Library.Provider value={{ exercises, change, saving, routines, setRoutines, notify }}>
+  return <Library.Provider value={{ exercises, change, saving, routines, setRoutines, addToRoutine, notify }}>
     {children}
     {(saving || toast) && <div className="card fixed top-4 right-4 z-50 max-w-xs shadow-xl" role={toast?.error ? "alert" : "status"}>
       {saving ? "Saving…" : toast.message}

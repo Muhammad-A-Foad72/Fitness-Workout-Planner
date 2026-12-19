@@ -1,18 +1,20 @@
+import { lazy, Suspense } from "react";
+import Loading from "./components/Loading";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import PublicLayout from "./layouts/PublicLayout";
 import { useApp } from "./context/AppContext";
 import LibraryProvider from "./context/Library";
-import Dashboard from "./pages/Dashboard";
-import ExerciseDetail from "./pages/ExerciseDetail";
-import Exercises from "./pages/Exercises";
-import Landing from "./pages/Landing";
-import Login from "./pages/Login";
-import NotFound from "./pages/NotFound";
-import Profile from "./pages/Profile";
-import Register from "./pages/Register";
-import RoutineBuilder from "./pages/RoutineBuilder";
-import Workout from "./pages/Workout";
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const ExerciseDetail = lazy(() => import("./pages/ExerciseDetail"));
+const Exercises = lazy(() => import("./pages/Exercises"));
+const Landing = lazy(() => import("./pages/Landing"));
+const Login = lazy(() => import("./pages/Login"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Register = lazy(() => import("./pages/Register"));
+const RoutineBuilder = lazy(() => import("./pages/RoutineBuilder"));
+const Workout = lazy(() => import("./pages/Workout"));
 
 export function PrivatePages() {
   const { session } = useApp();
@@ -23,6 +25,7 @@ export function PrivatePages() {
 
 export default function App() {
   return (
+    <Suspense fallback={<Loading />}>
     <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Landing />} />
@@ -39,5 +42,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
   );
 }

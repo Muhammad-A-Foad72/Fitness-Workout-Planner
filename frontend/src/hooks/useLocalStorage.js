@@ -12,6 +12,7 @@ function readStored(key, initialValue) {
   return typeof initialValue === "function" ? initialValue() : initialValue;
 }
 
+/** Persist a JSON value under key and sync changes between components and tabs. */
 export default function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => readStored(key, initialValue));
 

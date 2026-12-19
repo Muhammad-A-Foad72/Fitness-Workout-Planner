@@ -17,7 +17,7 @@ function validate({ fullname, email, password, confirm, terms }) {
   else if (password.length < 8) errors.password = "Password must be at least 8 characters.";
   if (!confirm) errors.confirm = "Confirm your password.";
   else if (confirm !== password) errors.confirm = "Passwords do not match.";
-  if (!terms) errors.terms = "You must agree to the Terms of Service and Privacy Policy.";
+  if (!terms) errors.terms = "Confirm you understand how this demo stores data.";
   return errors;
 }
 
