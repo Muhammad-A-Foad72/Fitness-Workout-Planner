@@ -58,6 +58,7 @@ The mock and hooks use `repwise.*` keys in browser storage. Clear site data to r
 ## Submission
 
 - [Six-page project report](docs/RepWise-report.pdf)
-- [Recorded walkthrough with synthetic narration](docs/RepWise-demo.mp4) · [Captions](docs/RepWise-demo.srt)
+- [RepWise walkthrough in Egyptian Arabic (7m 57s)](docs/RepWise-demo.mp4)
+- [Original English walkthrough referenced in the report](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/92f1f00e419778e09c61c732c4e68b2985f4469d/docs/RepWise-demo.mp4) · [English captions for the original recording](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/92f1f00e419778e09c61c732c4e68b2985f4469d/docs/RepWise-demo.srt)
 - [Phase 3 plan](docs/phase3-plan.md) · [Earlier usability checks](tests/phase-2-testing.md)
 - Exercise photos: [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), [Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE), resized to WebP.
