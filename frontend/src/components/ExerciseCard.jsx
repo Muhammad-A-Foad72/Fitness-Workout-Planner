@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import { EQUIPMENT_ICON, capitalize } from "../utils";
 
-export default memo(function ExerciseCard({ exercise, onEdit, onDelete, onQuick, saving }) {
+export default memo(function ExerciseCard({ exercise, search, onEdit, onDelete, onQuick, saving }) {
   const { id, name, muscle, equipment, difficulty } = exercise;
 
   return (
@@ -23,7 +23,7 @@ export default memo(function ExerciseCard({ exercise, onEdit, onDelete, onQuick,
         </span>
         <button type="button" className="btn btn-secondary mt-auto w-full" disabled={saving} onClick={() => onQuick(exercise)}>Add to routine</button>
         <div className="flex w-full items-center justify-between gap-2 pt-2">
-          <Link to={`/exercises/${id}`} className="link font-semibold">
+          <Link to={{ pathname: `/exercises/${id}`, search }} className="link font-semibold">
             View details<span className="sr-only">: {name}</span>
           </Link>
           <div className="flex gap-1">
