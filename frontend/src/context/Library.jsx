@@ -45,7 +45,7 @@ export default function LibraryProvider({ children }) {
   }
 
   async function change(method, item) {
-    if (saving) return;
+    if (saving) return false;
     setSaving(true);
     const previous = exercises;
     if (method === "POST") setExercises([...previous, item]);
@@ -55,9 +55,11 @@ export default function LibraryProvider({ children }) {
       const list = await requestExercises(method, method === "POST" ? null : item.id, item);
       setExercises(list);
       notify({ POST: "Exercise added", PUT: "Exercise updated", DELETE: "Exercise deleted" }[method]);
+      return true;
     } catch {
       setExercises(previous);
       notify("Could not save. Change undone. Check your connection and try again.", true);
+      return false;
     } finally {
       setSaving(false);
     }

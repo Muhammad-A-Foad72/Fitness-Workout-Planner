@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import useDebounce from "../hooks/useDebounce";
 import AddToRoutineForm from "../components/AddToRoutineForm";
 import Button from "../components/Button";
@@ -32,6 +32,10 @@ function toggle(filter, value) {
 export default function Exercises() {
   const { exercises, change, saving, routines, addToRoutine } = useLibrary();
   const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const pendingCreate = useRef(null);
+  // A later navigation or search takes priority over a pending save.
+  useEffect(() => () => { pendingCreate.current = null; }, [location]);
   const query = params.get("q") || "";
   const search = useDebounce(query);
   const sort = Object.hasOwn(SORTS, params.get("sort")) ? params.get("sort") : "name-asc";
@@ -72,7 +76,19 @@ export default function Exercises() {
       .sort(SORTS[sort].compare);
   }, [exercises, search, sort, muscles, equipment, difficulties]);
   const pages = Math.ceil(visible.length / 6);
-  const page = Math.max(1, Math.min(pages, parseInt(params.get("page"), 10) || 1));
+  const rawPage = params.get("page");
+  const requested = /^\d+$/.test(rawPage ?? "") ? Number(rawPage) : 1;
+  const page = Math.max(1, Math.min(pages, requested));
+
+  useEffect(() => {
+    // Wait for the actual results, including any rollback, before correcting the URL.
+    if (saving || query !== search || rawPage === null) return;
+    if (rawPage === String(page) && params.getAll("page").length === 1) return;
+    const next = new URLSearchParams(params);
+    if (page === 1) next.delete("page");
+    else next.set("page", page);
+    setParams(next, { replace: true });
+  }, [saving, query, search, rawPage, page, params, setParams]);
 
   const filtersActive = muscles.length + equipment.length + difficulties.length > 0 || query !== "";
 
@@ -80,19 +96,21 @@ export default function Exercises() {
     setParams({});
   }
 
-  function saveExercise(values) {
+  async function saveExercise(values) {
+    setFormTarget(null);
     if (formTarget === "new") {
       const taken = new Set(exercises.map((exercise) => exercise.id));
       const base = slugify(values.name) || "exercise";
       let id = base;
       for (let n = 2; taken.has(id); n += 1) id = `${base}-${n}`;
-      change("POST", { id, ...values, steps: [], safety: [], primaryMuscles: [values.muscle],
+      pendingCreate.current = id;
+      const saved = await change("POST", { id, ...values, steps: [], safety: [], primaryMuscles: [values.muscle],
         secondaryMuscles: [], typicalSets: "3 x 10", custom: true });
-      setParams({ q: values.name });
+      if (saved && pendingCreate.current === id) setParams({ q: values.name });
+      pendingCreate.current = null;
     } else {
       change("PUT", { ...formTarget, ...values, primaryMuscles: values.muscle === formTarget.muscle ? formTarget.primaryMuscles : [values.muscle] });
     }
-    setFormTarget(null);
   }
 
   function confirmDelete() {
@@ -172,7 +190,7 @@ export default function Exercises() {
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
               {visible.slice((page - 1) * 6, page * 6).map((exercise) => (
                 <li key={exercise.id}>
-                  <ExerciseCard exercise={exercise} onEdit={setFormTarget} onDelete={setDeleteTarget} onQuick={openQuick} saving={saving} />
+                  <ExerciseCard exercise={exercise} search={location.search} onEdit={setFormTarget} onDelete={setDeleteTarget} onQuick={openQuick} saving={saving} />
                 </li>
               ))}
             </ul>

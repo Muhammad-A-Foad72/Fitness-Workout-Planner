@@ -16,8 +16,8 @@ Phase 2 requires a static HTML5 + **locally installed** Tailwind CSS prototype (
 
 **Role C owns:**
 
-- `frontend/pages/routine-builder.html` — responsive workout routine form.
-- `frontend/pages/workout.html` — responsive active workout screen.
+- [`frontend/pages/routine-builder.html`](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/f2d65ef9a42ccb55ec0f42283d8f78a7e7a3f356/frontend/pages/routine-builder.html) — responsive workout routine form.
+- [`frontend/pages/workout.html`](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/f2d65ef9a42ccb55ec0f42283d8f78a7e7a3f356/frontend/pages/workout.html) — responsive active workout screen.
 - Cross-page responsive and accessibility checks, with a manual report under `/tests`.
 
 **Target verification:** layouts at approximately 390px mobile and 1440px desktop; additional intermediate widths (e.g. 768px) where possible. Look for unintended horizontal scrolling, obscured content, readable labels, usable touch targets, and keyboard focus. Test one form-invalid state and navigation patterns.
@@ -31,7 +31,7 @@ Phase 2 requires a static HTML5 + **locally installed** Tailwind CSS prototype (
 | Platform | Windows desktop | Visible in screenshots |
 | Responsive viewport | **391 × 652 px** | Exercise Library responsive emulation screenshot |
 | Desktop viewport | Desktop-size browser window | Images provided; exact CSS viewport was not measured |
-| Styling | Tailwind CSS v4 CLI + local generated stylesheet | `package.json` and page `<link>` inspection; pages visibly styled |
+| Styling | Tailwind CSS v4 CLI + local generated stylesheet | [`package.json`](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/f2d65ef9a42ccb55ec0f42283d8f78a7e7a3f356/package.json) and page `<link>` inspection; pages visibly styled |
 | Lighthouse run | **Dashboard page only** | Screenshot of audit scores; device mode and detailed audit JSON not supplied |
 | Test date | 4 November 2026 (report) | Browser screenshot date; individual run timestamps not fully logged |
 
@@ -49,7 +49,7 @@ Phase 2 requires a static HTML5 + **locally installed** Tailwind CSS prototype (
 
 ## 3. Lighthouse: recorded result
 
-**Audited page:** `frontend/pages/dashboard.html` (local Live Server)
+**Audited page:** [`frontend/pages/dashboard.html`](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/f2d65ef9a42ccb55ec0f42283d8f78a7e7a3f356/frontend/pages/dashboard.html) (local Live Server)
 
 | Category | Screenshot score (0–100) | Observation |
 |---|---:|---|
@@ -167,7 +167,7 @@ If a defect is found, add: **ID, page, viewport, browser, steps to reproduce, ex
 | Deliverable | Current evidence | Handoff assessment |
 |---|---|---|
 | HTML pages for both Role C screens | Files present in repo and desktop screenshots | Implemented; verify mobile and exact Figma alignment |
-| Tailwind setup (non-CDN) | `package.json`, `input.css`, generated stylesheet path | Configured in repo; build was reported working locally |
+| Tailwind setup (non-CDN) | [`package.json`](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/f2d65ef9a42ccb55ec0f42283d8f78a7e7a3f356/package.json), `input.css`, generated stylesheet path | Configured in repo; build was reported working locally |
 | Dashboard Lighthouse | E01 | Recorded: 98 Performance, 100 Accessibility, 100 Best Practices, 100 SEO |
 | Cross-page responsive review | Team report + limited screenshots | Partially documented; complete page-by-page matrix |
 | Keyboard/axe accessibility | No result supplied | Pending documentation |

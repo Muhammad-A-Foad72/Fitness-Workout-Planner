@@ -2,7 +2,9 @@
 
 ## Phase 4
 
-In `frontend/`, run `npm ci` and `npm test` with Node 24. Vitest discovers the four test files in this folder. They cover validation and review, private routing, debounced input, load retry and optimistic rollback. See [the recorded test output](../docs/bonus_testing.pdf).
+In `frontend/`, run `npm ci` and `npm test` with Node 24. The [original test report](../docs/bonus_testing.pdf) covers validation and review, private routing, debounced input, load retry and optimistic rollback.
+
+Run `npm test -- exercise-navigation` to check the library and detail routes with a mocked exercise service. The tests verify that detail links preserve filters and pagination, invalid page numbers are corrected in the URL, and failed or delayed saves leave the current search intact.
 
 Chrome walkthrough: register, edit profile, log out, return through a protected link, filter and refresh, add a movement to a routine, exercise CRUD with an offline delete, reorder a new routine, complete sets, log a manual workout and inspect the JSON download. Switch theme, refresh, open the mobile drawer and visit an unknown URL. See [the demo](../docs/RepWise-demo.mp4).
 

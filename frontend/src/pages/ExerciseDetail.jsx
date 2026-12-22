@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Loading from "../components/Loading";
 import { requestExercises } from "../services/exercises";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import AddToRoutineForm from "../components/AddToRoutineForm";
 import Button from "../components/Button";
 import Icon from "../components/Icon";
@@ -16,6 +16,8 @@ export default function ExerciseDetail() {
 }
 
 function Detail({ id }) {
+  const { search } = useLocation();
+  const libraryLink = { pathname: "/exercises", search };
   const { exercises, routines, addToRoutine } = useLibrary();
   const [modalOpen, setModalOpen] = useState(false);
   const [added, setAdded] = useState("");
@@ -41,7 +43,7 @@ function Detail({ id }) {
       <div className="flex flex-col items-start gap-4">
         <h1 className="page-title">Exercise not found</h1>
         <p className="text-ink-muted">There is no exercise called &ldquo;{id}&rdquo; in the library.</p>
-        <Button to="/exercises" variant="secondary">Back to the library</Button>
+        <Button to={libraryLink} variant="secondary">Back to the library</Button>
       </div>
     );
   }
@@ -60,7 +62,7 @@ function Detail({ id }) {
     <>
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm">
-          <li><Link to="/exercises" className="link">Exercise library</Link></li>
+          <li><Link to={libraryLink} className="link">Exercise library</Link></li>
           <li className="flex items-center gap-2">
             <Icon name="chevron-right" className="size-4 text-ink-muted" />
             <span className="font-medium text-ink-muted" aria-current="page">{exercise.name}</span>
@@ -169,7 +171,7 @@ function Detail({ id }) {
               <ul className="mt-2 flex flex-col">
                 {related.map((item) => (
                   <li key={item.id}>
-                    <Link to={`/exercises/${item.id}`} className="flex items-center gap-3 rounded-lg py-2 hover:bg-surface-muted">
+                    <Link to={{ pathname: `/exercises/${item.id}`, search }} className="flex items-center gap-3 rounded-lg py-2 hover:bg-surface-muted">
                       <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
                         <Icon name={EQUIPMENT_ICON[item.equipment] ?? "mat"} className="size-5" />
                       </span>

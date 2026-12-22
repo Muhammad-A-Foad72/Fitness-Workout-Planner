@@ -11,7 +11,7 @@ SW 302 · Fall 2026 · Phase 4 and final delivery
 | 1. Performance | `frontend/src/App.jsx`, `frontend/src/pages/Exercises.jsx`, `frontend/src/components/ExerciseCard.jsx`, `frontend/src/pages/Dashboard.jsx` | 1. Open Network → JS with caching disabled. 2. Reload Home, then log in and open Exercises. Watch the page bundles load separately. 3. In React Profiler open and cancel Edit; unchanged cards are memoized. [Lighthouse comparison](docs/bonus_performance.pdf) |
 | 2. Hooks and URL state | `frontend/src/hooks/useDebounce.js`, `frontend/src/hooks/useLocalStorage.js`, `frontend/src/pages/Exercises.jsx` | 1. Type `squat`, select Legs, sort by difficulty. 2. Reload or copy the link. 3. Clear all, click Next, reload and verify page 2. |
 | 3. Interactive UX | `frontend/src/components/ExerciseForm.jsx`, `frontend/src/context/Library.jsx`, `frontend/src/context/AppContext.jsx`, `frontend/src/components/ThemeToggle.jsx`, `frontend/src/components/Modal.jsx`, `frontend/src/pages/Exercises.jsx` | 1. Add exercise → Review a blank name, then enter Side Plank → Review → Add exercise. 2. Edit it, review and save. 3. With the library still open switch DevTools Network to Offline, confirm Delete and watch the card return with an error. Reconnect and delete. 4. Press Ctrl/Cmd+K to search, Esc to dismiss a dialog. Change theme and reload. |
-| 4. Testing and deployment | `tests/form.test.jsx`, `tests/access.test.jsx`, `tests/library.test.jsx`, `tests/debounce.test.js`, `.github/workflows/check.yml`, `deployment/README.md` | 1. Run the setup below, then `npm test`. 2. Compare the [test log](docs/bonus_testing.pdf) and [Actions](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/actions). 3. Open the live app above. |
+| 4. Testing and deployment | `tests/form.test.jsx`, `tests/access.test.jsx`, `tests/library.test.jsx`, `tests/debounce.test.js`, `tests/exercise-navigation.test.jsx`, `.github/workflows/check.yml`, `deployment/README.md` | 1. Run the setup below, then `npm test`. 2. Compare the [test log](docs/bonus_testing.pdf) and [Actions](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/actions). 3. Open the live app above. |
 
 ## Run locally
 
@@ -58,6 +58,7 @@ The mock and hooks use `repwise.*` keys in browser storage. Clear site data to r
 ## Submission
 
 - [Six-page project report](docs/RepWise-report.pdf)
-- [Recorded walkthrough with synthetic narration](docs/RepWise-demo.mp4) · [Captions](docs/RepWise-demo.srt)
+- [RepWise walkthrough in Egyptian Arabic (7m 57s)](docs/RepWise-demo.mp4)
+- [Original English walkthrough referenced in the report](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/92f1f00e419778e09c61c732c4e68b2985f4469d/docs/RepWise-demo.mp4) · [English captions for the original recording](https://github.com/Muhammad-A-Foad72/Fitness-Workout-Planner/blob/92f1f00e419778e09c61c732c4e68b2985f4469d/docs/RepWise-demo.srt)
 - [Phase 3 plan](docs/phase3-plan.md) · [Earlier usability checks](tests/phase-2-testing.md)
 - Exercise photos: [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), [Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE), resized to WebP.
